@@ -8,6 +8,7 @@ export const TYPED_ROLES = {
     'React Dev',
     'Vue Dev',
     'Dev Next.js',
+    'Dev Flutter',
     'Dev Python',
   ],
   en: [
@@ -18,6 +19,7 @@ export const TYPED_ROLES = {
     'React Dev',
     'Vue Dev',
     'Next.js Dev',
+    'Flutter Dev',
     'Python Dev',
   ],
   es: [
@@ -28,6 +30,7 @@ export const TYPED_ROLES = {
     'React Dev',
     'Vue Dev',
     'Dev Next.js',
+    'Dev Flutter',
     'Dev Python',
   ],
 }

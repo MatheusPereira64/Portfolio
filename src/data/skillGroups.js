@@ -12,6 +12,11 @@ export const SKILL_GROUPS = [
     items: ['Node.js', 'Python', 'Java', 'REST APIs', 'Spring Boot', 'Express'],
   },
   {
+    id: 'mobile',
+    label: { pt: 'Mobile', en: 'Mobile', es: 'Mobile' },
+    items: ['Flutter', 'Dart', 'Firebase'],
+  },
+  {
     id: 'data',
     label: { pt: 'Dados', en: 'Data', es: 'Datos' },
     items: ['PostgreSQL', 'SQL', 'SQL Server', 'MongoDB', 'Redis', 'Data Analytics'],
