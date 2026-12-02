@@ -138,7 +138,7 @@ test('o chatbot só é baixado quando aberto', async () => {
 })
 
 test('analytics reconhece currículo e canais de contato', () => {
-  assert.deepEqual(classifyLink('/Portfolio/curriculo/CV%20-%20Matheus%20Pereira%20-%202026%20-%20English.pdf'), {
+  assert.deepEqual(classifyLink('/Portfolio/curriculo/CV%20-%20Matheus%20Pereira%20-%20November%202026%20-%20English.pdf'), {
     event: 'Download CV',
     props: { idioma: 'en' },
   })
