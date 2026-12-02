@@ -7,11 +7,13 @@ import './Experience.css'
  * Mais recente primeiro. Os textos vêm do LinkedIn, do site e do currículo; nada além disso.
  * Logo do ITEGAM: símbolo recortado de itegam.org.br/Logo_ITEGAM.svg.
  * Logo da Via Certa: imagem enviada pelo Matheus.
+ * Logo da Diga Inova: ícone oficial de digainova.com/assets/img/brand/logo-icon.png.
  */
 const EXPERIENCES = [
   {
     id: 'diga-inova',
     mark: 'DI',
+    logo: 'images/logos/diga-inova.webp',
     current: true,
     start: '2026-11',
     period: { pt: 'Nov 2026 – atual', en: 'Nov 2026 – present', es: 'Nov 2026 – actual' },
