@@ -26,8 +26,8 @@ export function getWhatsAppUrl() {
 }
 
 export const CV_FILES = {
-  en: 'CV - Matheus Pereira - 2026 - English.pdf',
-  pt: 'CV PT-BR - Matheus Pereira - 2026 .pdf',
+  en: 'CV - Matheus Pereira - November 2026 - English.pdf',
+  pt: 'CV PT-BR - Matheus Pereira - Novembro 2026.pdf',
 }
 
 /** PDFs live only in `public/curriculo/`. */
