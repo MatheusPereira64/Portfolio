@@ -29,6 +29,11 @@ export const SKILLS = [
   { name: 'AWS' },
   { name: 'Spring Boot' },
   { name: 'CI/CD' },
+  { name: 'Flutter' },
+  { name: 'Dart' },
+  { name: 'Firebase' },
+  { name: 'Stripe' },
+  { name: 'RevenueCat' },
 ]
 
 const knowledge = {
@@ -54,7 +59,7 @@ const knowledge = {
       'Busca oportunidades como Full Stack Software Engineer, Technical Project Manager ou Industry 4.0 Software Engineer, aplicando tecnologia para melhorar experiências de usuário, processos de negócio e operações industriais.',
     faq: {
       currentRole:
-        'Matheus atua como Full Stack Software Engineer no ITEGAM, focado em aplicações web, soluções Industry 4.0 e projetos de transformação digital.',
+        'Matheus atua como Full Stack Mobile Developer (Flutter/Firebase) na Diga Inova, em contrato remoto, no app Diga Me para iOS, Android e Web. Antes, foi Full Stack Software Engineer no ITEGAM.',
       preferredStack:
         'Stack principal: React, TypeScript, JavaScript, PHP, SQL, REST APIs, Git e tecnologias frontend modernas.',
       industryExperience:
@@ -75,12 +80,20 @@ const knowledge = {
     },
     experience: [
       {
-        period: '2025 — 2026',
+        period: 'Nov 2026 — atual',
+        title: 'Full Stack Mobile Developer (Flutter/Firebase)',
+        company: 'Diga Inova',
+        summary:
+          'App Diga Me, de companhia com IA, para iOS, Android e Web em Flutter (MVVM). Backend em Firebase com Cloud Functions em TypeScript, pagamentos com Stripe e RevenueCat, recursos de privacidade e versões para App Store e Google Play.',
+        technologies: ['Flutter', 'Dart', 'Firebase', 'TypeScript', 'Stripe', 'RevenueCat'],
+      },
+      {
+        period: 'Jan 2025 — Set 2026',
         title: 'Full Stack Software Engineer',
         company: 'ITEGAM',
         summary:
-          'Atuação em projetos de PD&I para Indústria 4.0: aplicações web, APIs, monitoramento e gestão de processos industriais. Frontend e backend, integrações com equipamentos e IoT, dados em tempo real, dashboards e indicadores (OEE, FPY, produtividade e qualidade). Stack: React, Vue.js, TypeScript, Node.js, Python, Java, PostgreSQL, Redis e Docker.',
-        technologies: ['React', 'Vue.js', 'TypeScript', 'Node.js', 'Python', 'Java', 'PostgreSQL', 'Redis', 'Docker'],
+          'Frontend Software Engineer (Jan – Ago 2025) e depois Full Stack (Ago 2025 – Set 2026). Cerca de 40% menos tempo em relatórios e 50% no carregamento de informações na plataforma SIM 4.0. Atuação em projetos de PD&I para Indústria 4.0: aplicações web, APIs, monitoramento e gestão de processos industriais. Frontend e backend, integrações com equipamentos e IoT, dados em tempo real, dashboards e indicadores (OEE, FPY, produtividade e qualidade). Stack: React, Vue.js, TypeScript, Node.js, Python, Java, PostgreSQL, Redis e Docker.',
+        technologies: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'Node.js', 'Express', 'PHP', 'Python', 'Java', 'PostgreSQL', 'Redis', 'Docker'],
       },
       {
         period: '2024',
@@ -91,11 +104,11 @@ const knowledge = {
         technologies: ['React', 'Node.js', 'JavaScript', 'MongoDB', 'Express', 'Git'],
       },
       {
-        period: '2023',
-        title: 'Engenheiro de Software',
+        period: 'Fev — Set 2023',
+        title: 'Administrador de Banco de Dados',
         company: 'VIA CERTA',
         summary:
-          'Sistemas internos de gestão logística e administrativa, SQL Server, suporte a aplicações e otimização de processos.',
+          'Bancos de dados dos sistemas internos de logística, estoque e armazém: reorganização de tabelas SQL, validação de registros e suporte aos usuários.',
         technologies: ['SQL Server', 'SQL', 'Windows Server', 'Database Management', 'Troubleshooting'],
       },
       {
@@ -143,7 +156,7 @@ const knowledge = {
       'Seeking Full Stack Software Engineer, Technical Project Manager, or Industry 4.0 Software Engineer opportunities where technology can be leveraged to improve user experiences, business processes, and industrial operations.',
     faq: {
       currentRole:
-        'Matheus works as a Full Stack Software Engineer at ITEGAM, focused on web applications, Industry 4.0 solutions, and digital transformation projects.',
+        'Matheus works as a Full Stack Mobile Developer (Flutter/Firebase) at Diga Inova, on a remote contract, building the Diga Me app for iOS, Android, and Web. Before that, he was a Full Stack Software Engineer at ITEGAM.',
       preferredStack:
         'His primary stack includes React, TypeScript, JavaScript, PHP, SQL, REST APIs, Git, and modern frontend technologies.',
       industryExperience:
@@ -163,12 +176,20 @@ const knowledge = {
     },
     experience: [
       {
-        period: '2025 — 2026',
+        period: 'Nov 2026 — present',
+        title: 'Full Stack Mobile Developer (Flutter/Firebase)',
+        company: 'Diga Inova',
+        summary:
+          'Diga Me, an AI companion app for iOS, Android, and Web, in Flutter (MVVM). Firebase backend with TypeScript Cloud Functions, payments with Stripe and RevenueCat, privacy features, and App Store and Google Play releases.',
+        technologies: ['Flutter', 'Dart', 'Firebase', 'TypeScript', 'Stripe', 'RevenueCat'],
+      },
+      {
+        period: 'Jan 2025 — Sep 2026',
         title: 'Full Stack Software Engineer',
         company: 'ITEGAM',
         summary:
-          'R&D projects for Industry 4.0: web apps, APIs, and industrial process monitoring. Frontend and backend work, equipment and IoT integrations, real-time data, dashboards and KPIs (OEE, FPY, productivity and quality). Stack: React, Vue.js, TypeScript, Node.js, Python, Java, PostgreSQL, Redis and Docker.',
-        technologies: ['React', 'Vue.js', 'TypeScript', 'Node.js', 'Python', 'Java', 'PostgreSQL', 'Redis', 'Docker'],
+          'Frontend Software Engineer (Jan – Aug 2025), then Full Stack (Aug 2025 – Sep 2026). Around 40% less reporting time and 50% less time to load information on the SIM 4.0 platform. R&D projects for Industry 4.0: web apps, APIs, and industrial process monitoring. Frontend and backend work, equipment and IoT integrations, real-time data, dashboards and KPIs (OEE, FPY, productivity and quality). Stack: React, Vue.js, TypeScript, Node.js, Python, Java, PostgreSQL, Redis and Docker.',
+        technologies: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'Node.js', 'Express', 'PHP', 'Python', 'Java', 'PostgreSQL', 'Redis', 'Docker'],
       },
       {
         period: '2024',
@@ -178,11 +199,11 @@ const knowledge = {
         technologies: ['React', 'Node.js', 'JavaScript', 'MongoDB', 'Express', 'Git'],
       },
       {
-        period: '2023',
-        title: 'Software Engineer',
+        period: 'Feb — Sep 2023',
+        title: 'Database Administrator',
         company: 'VIA CERTA',
         summary:
-          'Internal logistics and business management systems, SQL Server, application support, and process optimization.',
+          'Databases behind internal logistics, inventory, and warehouse systems: SQL table reorganization, record validation, and user support.',
         technologies: ['SQL Server', 'SQL', 'Windows Server', 'Database Management', 'Troubleshooting'],
       },
       {
@@ -229,7 +250,7 @@ const knowledge = {
       'Busca oportunidades como Full Stack Software Engineer, Technical Project Manager o Industry 4.0 Software Engineer, aplicando tecnología para mejorar experiencias de usuario, procesos de negocio y operaciones industriales.',
     faq: {
       currentRole:
-        'Matheus trabaja como Full Stack Software Engineer en ITEGAM, enfocado en aplicaciones web, soluciones Industry 4.0 y proyectos de transformación digital.',
+        'Matheus trabaja como Full Stack Mobile Developer (Flutter/Firebase) en Diga Inova, con contrato remoto, en la app Diga Me para iOS, Android y Web. Antes, fue Full Stack Software Engineer en ITEGAM.',
       preferredStack:
         'Stack principal: React, TypeScript, JavaScript, PHP, SQL, REST APIs, Git y tecnologías frontend modernas.',
       industryExperience:
@@ -250,12 +271,20 @@ const knowledge = {
     },
     experience: [
       {
-        period: '2025 — 2026',
+        period: 'Nov 2026 — actual',
+        title: 'Full Stack Mobile Developer (Flutter/Firebase)',
+        company: 'Diga Inova',
+        summary:
+          'Diga Me, app de compañía con IA para iOS, Android y Web, en Flutter (MVVM). Backend en Firebase con Cloud Functions en TypeScript, pagos con Stripe y RevenueCat, funciones de privacidad y versiones para App Store y Google Play.',
+        technologies: ['Flutter', 'Dart', 'Firebase', 'TypeScript', 'Stripe', 'RevenueCat'],
+      },
+      {
+        period: 'Ene 2025 — Sep 2026',
         title: 'Full Stack Software Engineer',
         company: 'ITEGAM',
         summary:
-          'Proyectos de I+D para Industria 4.0: aplicaciones web, APIs y monitoreo de procesos industriales. Frontend y backend, integraciones con equipos e IoT, datos en tiempo real, dashboards e indicadores (OEE, FPY, productividad y calidad). Stack: React, Vue.js, TypeScript, Node.js, Python, Java, PostgreSQL, Redis y Docker.',
-        technologies: ['React', 'Vue.js', 'TypeScript', 'Node.js', 'Python', 'Java', 'PostgreSQL', 'Redis', 'Docker'],
+          'Frontend Software Engineer (Ene – Ago 2025) y luego Full Stack (Ago 2025 – Sep 2026). Cerca de 40% menos tiempo en informes y 50% en la carga de información en la plataforma SIM 4.0. Proyectos de I+D para Industria 4.0: aplicaciones web, APIs y monitoreo de procesos industriales. Frontend y backend, integraciones con equipos e IoT, datos en tiempo real, dashboards e indicadores (OEE, FPY, productividad y calidad). Stack: React, Vue.js, TypeScript, Node.js, Python, Java, PostgreSQL, Redis y Docker.',
+        technologies: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'Node.js', 'Express', 'PHP', 'Python', 'Java', 'PostgreSQL', 'Redis', 'Docker'],
       },
       {
         period: '2024',
@@ -266,11 +295,11 @@ const knowledge = {
         technologies: ['React', 'Node.js', 'JavaScript', 'MongoDB', 'Express', 'Git'],
       },
       {
-        period: '2023',
-        title: 'Ingeniero de Software',
+        period: 'Feb — Sep 2023',
+        title: 'Administrador de Bases de Datos',
         company: 'VIA CERTA',
         summary:
-          'Sistemas internos de gestión logística y administrativa, SQL Server, soporte a aplicaciones y optimización de procesos.',
+          'Bases de datos de los sistemas internos de logística, inventario y almacén: reorganización de tablas SQL, validación de registros y soporte a usuarios.',
         technologies: ['SQL Server', 'SQL', 'Windows Server', 'Database Management', 'Troubleshooting'],
       },
       {

@@ -135,7 +135,7 @@ export const LanguageProvider = ({ children }) => {
         bio: [
           "Sou Engenheiro de Software Full Stack com **mais de 5 anos de experiência** no desenvolvimento de aplicações web, sistemas escaláveis e soluções tecnológicas voltadas à **Indústria 4.0**. Graduado em **Engenharia da Computação pela FAMETRO**, tenho experiência sólida com React, Next.js, TypeScript, JavaScript, Vue.js, Node.js e Python, atuando no desenvolvimento de interfaces modernas, APIs REST, integrações com IoT e sistemas de processamento de dados em tempo real.",
           "Tenho experiência em arquitetura de software, decisões técnicas, **liderança de equipes de desenvolvimento** e gerenciamento de projetos de P&D&I. Participei do desenvolvimento de soluções industriais inteligentes, incluindo sistemas de monitoramento de produção, rastreabilidade, visualização de indicadores e integração entre hardware e software.",
-          "Também tenho conhecimentos em inteligência artificial, LLMs, automação, bancos de dados SQL, Docker e CI/CD. Sou motivado por desafios técnicos, pela construção de produtos de alto impacto e pelo desenvolvimento de soluções que combinam engenharia de software, inovação e inteligência artificial.",
+          "Atualmente desenvolvo aplicativos mobile com **Flutter e Firebase** na Diga Inova. Também tenho conhecimentos em inteligência artificial, LLMs, automação, bancos de dados SQL, Docker e CI/CD. Sou motivado por desafios técnicos, pela construção de produtos de alto impacto e pelo desenvolvimento de soluções que combinam engenharia de software, inovação e inteligência artificial.",
         ],
         stats: { inpi: 'Softwares no INPI', projects: 'Projetos publicados', years: 'Anos de experiência', repos: 'Repositórios no GitHub' }
       },
@@ -320,7 +320,7 @@ export const LanguageProvider = ({ children }) => {
         bio: [
           "I'm a Full Stack Software Engineer with **over 5 years of experience** building web applications, scalable systems and technology solutions for **Industry 4.0**. I hold a degree in **Computer Engineering from FAMETRO** and have solid experience with React, Next.js, TypeScript, JavaScript, Vue.js, Node.js and Python, building modern interfaces, REST APIs, IoT integrations and real-time data processing systems.",
           "I have experience in software architecture, technical decision-making, **leading development teams** and managing R&D projects. I've helped build smart industrial solutions, including production monitoring, traceability, KPI visualization and hardware–software integration systems.",
-          "I also work with artificial intelligence, LLMs, automation, SQL databases, Docker and CI/CD. I'm driven by technical challenges, by building high-impact products and by creating solutions that combine software engineering, innovation and artificial intelligence.",
+          "I currently build mobile apps with **Flutter and Firebase** at Diga Inova. I also work with artificial intelligence, LLMs, automation, SQL databases, Docker and CI/CD. I'm driven by technical challenges, by building high-impact products and by creating solutions that combine software engineering, innovation and artificial intelligence.",
         ],
         stats: { inpi: 'Software registered at INPI', projects: 'Published projects', years: 'Years of experience', repos: 'GitHub repositories' }
       },
@@ -505,7 +505,7 @@ export const LanguageProvider = ({ children }) => {
         bio: [
           "Soy Ingeniero de Software Full Stack con **más de 5 años de experiencia** en el desarrollo de aplicaciones web, sistemas escalables y soluciones tecnológicas para la **Industria 4.0**. Graduado en **Ingeniería de Computación por FAMETRO**, tengo experiencia sólida con React, Next.js, TypeScript, JavaScript, Vue.js, Node.js y Python, desarrollando interfaces modernas, APIs REST, integraciones con IoT y sistemas de procesamiento de datos en tiempo real.",
           "Tengo experiencia en arquitectura de software, decisiones técnicas, **liderazgo de equipos de desarrollo** y gestión de proyectos de I+D+i. Participé en el desarrollo de soluciones industriales inteligentes, incluidos sistemas de monitoreo de producción, trazabilidad, visualización de indicadores e integración entre hardware y software.",
-          "También tengo conocimientos en inteligencia artificial, LLMs, automatización, bases de datos SQL, Docker y CI/CD. Me motivan los desafíos técnicos, la construcción de productos de alto impacto y el desarrollo de soluciones que combinan ingeniería de software, innovación e inteligencia artificial.",
+          "Actualmente desarrollo aplicaciones móviles con **Flutter y Firebase** en Diga Inova. También tengo conocimientos en inteligencia artificial, LLMs, automatización, bases de datos SQL, Docker y CI/CD. Me motivan los desafíos técnicos, la construcción de productos de alto impacto y el desarrollo de soluciones que combinan ingeniería de software, innovación e inteligencia artificial.",
         ],
         stats: { inpi: 'Softwares en el INPI', projects: 'Proyectos publicados', years: 'Años de experiencia', repos: 'Repositorios en GitHub' }
       },

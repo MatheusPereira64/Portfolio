@@ -39,7 +39,7 @@ Carrossel com contador e setas. Cada cartão abre um modal com detalhes, botão 
 
 ### Experiência
 
-![Linha do tempo de experiência, com o trabalho mais recente primeiro e os ícones das tecnologias](readme-assets/experiencia.webp)
+![Linha do tempo de experiência, com a Diga Inova, o trabalho atual, no topo e os ícones das tecnologias](readme-assets/experiencia.webp)
 
 ### Formação
 

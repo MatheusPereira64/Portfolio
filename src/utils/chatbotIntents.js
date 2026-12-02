@@ -183,6 +183,7 @@ const INTENT_PATTERNS = {
     /\bcarreira\b/i,
     /\bcareer\b/i,
     /\bitegam\b/i,
+    /\bdiga\s+(inova|me)\b/i,
     /\bvia\s+certa\b/i,
   ],
   services: [
