@@ -24,6 +24,7 @@ const ICONS = {
   unity: 'devicon-unity-plain colored',
   express: 'devicon-express-original',
   nextjs: 'devicon-nextjs-plain',
+  angular: 'devicon-angular-plain colored',
   flutter: 'devicon-flutter-plain colored',
   dart: 'devicon-dart-plain colored',
   firebase: 'devicon-firebase-plain colored',
