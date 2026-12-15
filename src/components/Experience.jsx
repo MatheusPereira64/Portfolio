@@ -1,4 +1,5 @@
 import { useLanguage } from '../context/LanguageContext'
+import BuildStage from './BuildStage'
 import Reveal from './Reveal'
 import TimelineCard from './TimelineCard'
 import './Experience.css'
@@ -171,9 +172,11 @@ const Experience = () => {
 
   return (
     <section className="experience" id="experience" data-lang={language}>
-      <div className="max-width">
-        <Reveal as="h2" className="section-heading">{t.experience.title}</Reveal>
-        <Reveal as="p" className="section-intro">{t.experience.intro}</Reveal>
+      <BuildStage id="experience" className="max-width" labels={t.experience.build}>
+        <div data-build-group="">
+          <h2 className="section-heading" data-build="" data-build-role="layout">{t.experience.title}</h2>
+          <p className="section-intro" data-build="" data-build-role="copy">{t.experience.intro}</p>
+        </div>
         <ol className="timeline-list">
           {EXPERIENCES.map((item, index) => (
             <TimelineCard
@@ -187,7 +190,7 @@ const Experience = () => {
             />
           ))}
         </ol>
-      </div>
+      </BuildStage>
     </section>
   )
 }
