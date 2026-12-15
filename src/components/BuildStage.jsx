@@ -10,15 +10,16 @@ import './BuildStage.css'
  *
  * Os textos ficam no DOM o tempo todo (só a opacidade muda), então leitores de tela
  * e buscadores não perdem nada. Com prefers-reduced-motion, nada disso roda.
- * Roda uma vez por carregamento da página.
+ * Roda uma vez por seção (prop id) a cada carregamento da página.
  */
 
 const ROLES = ['layout', 'copy', 'style']
-const TRAVEL_MS = 260
-const CLICK_MS = 140
+const TRAVEL_MS = 170
+const CLICK_MS = 90
 const FAILSAFE_MS = 12000
 
-let alreadyBuilt = false
+/** Seções já construídas neste carregamento (o StrictMode e a volta de rotas não repetem). */
+const builtStages = new Set()
 
 const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms))
 
@@ -34,15 +35,15 @@ const CursorIcon = () => (
   </svg>
 )
 
-const BuildStage = ({ as: Component = 'div', className = '', labels, children }) => {
+const BuildStage = ({ id, as: Component = 'div', className = '', labels, children }) => {
   const stageRef = useRef(null)
   const cursorRefs = useRef({})
-  const [armed] = useState(() => !alreadyBuilt && !prefersReducedMotion())
+  const [armed] = useState(() => !builtStages.has(id) && !prefersReducedMotion())
   const [status, setStatus] = useState(armed ? 'idle' : 'done')
 
   useEffect(() => {
     if (!armed) return undefined
-    alreadyBuilt = true
+    builtStages.add(id)
     const stage = stageRef.current
     let cancelled = false
     const queue = []
@@ -106,7 +107,7 @@ const BuildStage = ({ as: Component = 'div', className = '', labels, children })
         node.dataset.buildState = 'wire'
       })
       if (frame) frame.dataset.buildState = 'built'
-      await wait(120)
+      await wait(80)
 
       const byRole = Object.fromEntries(ROLES.map((role) => [role, []]))
       pieces.forEach((node) => byRole[node.dataset.buildRole || 'copy'].push(node))
@@ -161,7 +162,7 @@ const BuildStage = ({ as: Component = 'div', className = '', labels, children })
         })
       })
     }
-  }, [armed])
+  }, [armed, id])
 
   return (
     <Component

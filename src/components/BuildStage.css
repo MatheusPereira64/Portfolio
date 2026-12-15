@@ -38,7 +38,7 @@
 
 /* Montada: o conteúdo entra e o tracejado some. */
 .js .build-stage.is-armed [data-build][data-build-state="built"] {
-  animation: build-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: build-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .js .build-stage.is-armed [data-build="frame"][data-build-state="built"] {
@@ -89,7 +89,7 @@
   opacity: 0;
   transform: translate3d(40px, 40px, 0);
   transition:
-    transform 0.26s cubic-bezier(0.3, 0.7, 0.2, 1),
+    transform 0.17s cubic-bezier(0.3, 0.7, 0.2, 1),
     opacity 0.3s ease;
   will-change: transform;
 }
@@ -123,7 +123,7 @@
 }
 
 .build-cursor[data-clicking="true"]::before {
-  animation: build-click 0.38s ease-out;
+  animation: build-click 0.28s ease-out;
 }
 
 @keyframes build-click {
@@ -191,7 +191,7 @@
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   font-weight: 600;
-  transition: opacity 0.6s ease 1.4s;
+  transition: opacity 0.5s ease 1s;
 }
 
 .build-stage-status-dot {
@@ -240,6 +240,23 @@
   .build-stage.is-armed [data-build] {
     opacity: 1 !important;
     outline: none !important;
+    animation: none !important;
+  }
+}
+
+/* Listas montam com um clique: os itens entram em cascata. */
+.js .build-stage.is-armed ul[data-build-state="built"] > li {
+  animation: build-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.js .build-stage.is-armed ul[data-build-state="built"] > li:nth-child(2) { animation-delay: 50ms; }
+.js .build-stage.is-armed ul[data-build-state="built"] > li:nth-child(3) { animation-delay: 100ms; }
+.js .build-stage.is-armed ul[data-build-state="built"] > li:nth-child(4) { animation-delay: 150ms; }
+.js .build-stage.is-armed ul[data-build-state="built"] > li:nth-child(5) { animation-delay: 200ms; }
+.js .build-stage.is-armed ul[data-build-state="built"] > li:nth-child(n + 6) { animation-delay: 250ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .build-stage.is-armed ul[data-build] > li {
     animation: none !important;
   }
 }

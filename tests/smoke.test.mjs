@@ -148,28 +148,31 @@ test('analytics reconhece currículo e canais de contato', () => {
   assert.equal(classifyLink('#about'), null)
 })
 
-test('a Experiência se monta ao aparecer e termina sem nada escondido', async () => {
+test('Experiência e Formação se montam ao aparecer e terminam sem nada escondido', async () => {
   const { page, errors, close } = await openPage(ROOT, 'pt-BR', 'no-preference')
-  const stage = page.locator('#experience .build-stage')
-  assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), true)
-  for (const group of await page.locator('#experience [data-build-group]').all()) {
-    await group.scrollIntoViewIfNeeded()
-    await eventually(() => group.getAttribute('data-build-group-state'), (state) => state === 'done', 'bloco montado', 15000)
+  for (const section of ['#experience', '#education']) {
+    const stage = page.locator(`${section} .build-stage`)
+    assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), true, section)
+    for (const group of await page.locator(`${section} [data-build-group]`).all()) {
+      await group.scrollIntoViewIfNeeded()
+      await eventually(() => group.getAttribute('data-build-group-state'), (state) => state === 'done', `bloco montado em ${section}`, 15000)
+    }
+    // A última peça ainda pode estar terminando a entrada (0,3 s).
+    const countHidden = () =>
+      page.locator(`${section} [data-build], ${section} [data-build] > li`).evaluateAll((nodes) =>
+        nodes.filter((node) => Number(getComputedStyle(node).opacity) < 0.99 || node.dataset.buildState === 'wire').length
+      )
+    await eventually(countHidden, (count) => count === 0, `peças escondidas em ${section}`)
   }
-  // A última peça ainda pode estar terminando a entrada (0,42 s).
-  const countHidden = () =>
-    page.locator('#experience [data-build]').evaluateAll((nodes) =>
-      nodes.filter((node) => Number(getComputedStyle(node).opacity) < 0.99 || node.dataset.buildState === 'wire').length
-    )
-  await eventually(countHidden, (count) => count === 0, 'peças escondidas')
   assert.deepEqual(errors, [])
   await close()
 })
 
-test('com movimento reduzido a Experiência aparece pronta, sem cursores', async () => {
+test('com movimento reduzido Experiência e Formação aparecem prontas, sem cursores', async () => {
   const { page, close } = await openPage()
-  const stage = page.locator('#experience .build-stage')
-  assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), false)
-  assert.equal(await page.locator('#experience .build-cursor').count(), 0)
+  for (const stage of await page.locator('.build-stage').all()) {
+    assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), false)
+  }
+  assert.equal(await page.locator('.build-cursor').count(), 0)
   await close()
 })

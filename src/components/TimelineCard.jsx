@@ -37,9 +37,9 @@ export const TimelineCard = ({ item, index, language, kindLabel, tagsLabel, curr
       <div className="timeline-card-main">
         <p className="timeline-card-kind" data-build="" data-build-role="style">{kindLabel}</p>
         <h3 className="timeline-card-title" data-build="" data-build-role="layout">{getLocalizedField(item.title, language)}</h3>
-        <ul className="timeline-card-points">
+        <ul className="timeline-card-points" data-build="" data-build-role="copy">
           {getLocalizedField(item.points, language).map((point) => (
-            <li key={point} data-build="" data-build-role="copy">{point}</li>
+            <li key={point}>{point}</li>
           ))}
         </ul>
         {item.technologies?.length > 0 && (
