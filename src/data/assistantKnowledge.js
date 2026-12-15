@@ -84,7 +84,7 @@ const knowledge = {
         title: 'Full Stack Mobile Developer (Flutter/Firebase)',
         company: 'Diga Inova',
         summary:
-          'App Diga Me, de companhia com IA, para iOS, Android e Web em Flutter (MVVM). Backend em Firebase com Cloud Functions em TypeScript, pagamentos com Stripe e RevenueCat, recursos de privacidade e versões para App Store e Google Play.',
+          'App Diga Me, de companhia com IA, para iOS, Android e Web em Flutter (MVVM). Backend em Firebase com Cloud Functions em TypeScript, pagamentos com Stripe e RevenueCat, recursos de privacidade e o primeiro lançamento: versão 1.0.0 no Google Play em 178 países (dez/2026), com aprovação na App Store, 471 testes no app e 352 no backend.',
         technologies: ['Flutter', 'Dart', 'Firebase', 'TypeScript', 'Stripe', 'RevenueCat'],
       },
       {
@@ -102,6 +102,14 @@ const knowledge = {
         summary:
           'Aplicações web com React, Node.js, APIs REST e integrações (EmailJS, GitHub Pages).',
         technologies: ['React', 'Node.js', 'JavaScript', 'MongoDB', 'Express', 'Git'],
+      },
+      {
+        period: 'Out 2023 — Dez 2024',
+        title: 'Estagiário de Engenharia da Computação – Infraestrutura de TI e Redes',
+        company: 'Centro Universitário FAMETRO',
+        summary:
+          'Rede do campus (cabeamento, switches, roteadores e Wi-Fi) e estações dos laboratórios, com resolução de problemas de conectividade e hardware.',
+        technologies: ['Networking', 'Wi-Fi', 'Hardware'],
       },
       {
         period: 'Fev — Set 2023',
@@ -180,7 +188,7 @@ const knowledge = {
         title: 'Full Stack Mobile Developer (Flutter/Firebase)',
         company: 'Diga Inova',
         summary:
-          'Diga Me, an AI companion app for iOS, Android, and Web, in Flutter (MVVM). Firebase backend with TypeScript Cloud Functions, payments with Stripe and RevenueCat, privacy features, and App Store and Google Play releases.',
+          'Diga Me, an AI companion app for iOS, Android, and Web, in Flutter (MVVM). Firebase backend with TypeScript Cloud Functions, payments with Stripe and RevenueCat, privacy features, and the first release: version 1.0.0 live on Google Play in 178 countries (Dec 2026), with App Store approval, 471 tests in the app and 352 in the backend.',
         technologies: ['Flutter', 'Dart', 'Firebase', 'TypeScript', 'Stripe', 'RevenueCat'],
       },
       {
@@ -197,6 +205,14 @@ const knowledge = {
         company: 'Personal Projects & Freelancer',
         summary: 'Web apps with React, Node.js, REST APIs, and integrations (EmailJS, GitHub Pages).',
         technologies: ['React', 'Node.js', 'JavaScript', 'MongoDB', 'Express', 'Git'],
+      },
+      {
+        period: 'Oct 2023 — Dec 2024',
+        title: 'Computer Engineering Intern – IT Infrastructure & Networking',
+        company: 'Fametro University Center',
+        summary:
+          'Campus network (cabling, switches, routers, and Wi-Fi) and lab workstations, troubleshooting connectivity and hardware issues.',
+        technologies: ['Networking', 'Wi-Fi', 'Hardware'],
       },
       {
         period: 'Feb — Sep 2023',
@@ -275,7 +291,7 @@ const knowledge = {
         title: 'Full Stack Mobile Developer (Flutter/Firebase)',
         company: 'Diga Inova',
         summary:
-          'Diga Me, app de compañía con IA para iOS, Android y Web, en Flutter (MVVM). Backend en Firebase con Cloud Functions en TypeScript, pagos con Stripe y RevenueCat, funciones de privacidad y versiones para App Store y Google Play.',
+          'Diga Me, app de compañía con IA para iOS, Android y Web, en Flutter (MVVM). Backend en Firebase con Cloud Functions en TypeScript, pagos con Stripe y RevenueCat, funciones de privacidad y el primer lanzamiento: versión 1.0.0 en Google Play en 178 países (dic/2026), con aprobación en la App Store, 471 pruebas en la app y 352 en el backend.',
         technologies: ['Flutter', 'Dart', 'Firebase', 'TypeScript', 'Stripe', 'RevenueCat'],
       },
       {
@@ -293,6 +309,14 @@ const knowledge = {
         summary:
           'Aplicaciones web con React, Node.js, APIs REST e integraciones (EmailJS, GitHub Pages).',
         technologies: ['React', 'Node.js', 'JavaScript', 'MongoDB', 'Express', 'Git'],
+      },
+      {
+        period: 'Oct 2023 — Dic 2024',
+        title: 'Pasante de Ingeniería de Computación – Infraestructura de TI y Redes',
+        company: 'Centro Universitario FAMETRO',
+        summary:
+          'Red del campus (cableado, switches, routers y Wi-Fi) y estaciones de los laboratorios, con resolución de problemas de conectividad y hardware.',
+        technologies: ['Networking', 'Wi-Fi', 'Hardware'],
       },
       {
         period: 'Feb — Sep 2023',
