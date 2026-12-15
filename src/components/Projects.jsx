@@ -103,33 +103,38 @@ const Projects = () => {
   return (
     <section className="teams" id="teams" data-lang={language}>
       <div className="max-width">
-        <Reveal as="h2" className="section-heading">{t.projects.title}</Reveal>
-        <Reveal as="p" className="section-intro">{t.projects.intro}</Reveal>
-        <div className="projects-toolbar">
-          <p className="projects-status" aria-live="polite">{status}</p>
-          <a className="projects-github" href={SITE_PROFILE.github} target="_blank" rel="noopener noreferrer">
-            <Icon name="github" />
-            {t.projects.githubMore}
-          </a>
-          <div className="projects-arrows">
-            <button
-              type="button"
-              className="projects-arrow"
-              aria-label={t.projects.previous}
-              disabled={range.first === 0}
-              onClick={() => move(-1)}
-            >
-              <ChevronIcon direction="left" />
-            </button>
-            <button
-              type="button"
-              className="projects-arrow"
-              aria-label={t.projects.next}
-              disabled={range.atEnd}
-              onClick={() => move(1)}
-            >
-              <ChevronIcon direction="right" />
-            </button>
+        <div className="projects-head">
+          <div className="projects-head-main">
+            <Reveal as="p" className="projects-eyebrow">{t.projects.eyebrow}</Reveal>
+            <Reveal as="h2" className="projects-headline" index={1}>{t.projects.headline}</Reveal>
+            <Reveal as="p" className="section-intro" index={2}>{t.projects.intro}</Reveal>
+          </div>
+          <div className="projects-toolbar">
+            <p className="projects-status" aria-live="polite">{status}</p>
+            <a className="projects-github" href={SITE_PROFILE.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" />
+              {t.projects.githubMore}
+            </a>
+            <div className="projects-arrows">
+              <button
+                type="button"
+                className="projects-arrow"
+                aria-label={t.projects.previous}
+                disabled={range.first === 0}
+                onClick={() => move(-1)}
+              >
+                <ChevronIcon direction="left" />
+              </button>
+              <button
+                type="button"
+                className="projects-arrow"
+                aria-label={t.projects.next}
+                disabled={range.atEnd}
+                onClick={() => move(1)}
+              >
+                <ChevronIcon direction="right" />
+              </button>
+            </div>
           </div>
         </div>
         <div
