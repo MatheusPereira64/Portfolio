@@ -41,8 +41,8 @@ async function eventually(read, check, label, timeout = 8000) {
 const heroButton = (page) => page.locator('.hero-actions a').first().innerText()
 
 /** Página nova, sem animações, com erros de console coletados. */
-async function openPage(url = ROOT, locale = 'pt-BR') {
-  const context = await browser.newContext({ locale, reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } })
+async function openPage(url = ROOT, locale = 'pt-BR', reducedMotion = 'reduce') {
+  const context = await browser.newContext({ locale, reducedMotion, viewport: { width: 1280, height: 800 } })
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -146,4 +146,30 @@ test('analytics reconhece currículo e canais de contato', () => {
   assert.equal(classifyLink('https://www.linkedin.com/in/matheus-pereira64/').props.canal, 'linkedin')
   assert.equal(classifyLink('mailto:alguem@example.com').props.canal, 'email')
   assert.equal(classifyLink('#about'), null)
+})
+
+test('a Experiência se monta ao aparecer e termina sem nada escondido', async () => {
+  const { page, errors, close } = await openPage(ROOT, 'pt-BR', 'no-preference')
+  const stage = page.locator('#experience .build-stage')
+  assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), true)
+  for (const group of await page.locator('#experience [data-build-group]').all()) {
+    await group.scrollIntoViewIfNeeded()
+    await eventually(() => group.getAttribute('data-build-group-state'), (state) => state === 'done', 'bloco montado', 15000)
+  }
+  // A última peça ainda pode estar terminando a entrada (0,42 s).
+  const countHidden = () =>
+    page.locator('#experience [data-build]').evaluateAll((nodes) =>
+      nodes.filter((node) => Number(getComputedStyle(node).opacity) < 0.99 || node.dataset.buildState === 'wire').length
+    )
+  await eventually(countHidden, (count) => count === 0, 'peças escondidas')
+  assert.deepEqual(errors, [])
+  await close()
+})
+
+test('com movimento reduzido a Experiência aparece pronta, sem cursores', async () => {
+  const { page, close } = await openPage()
+  const stage = page.locator('#experience .build-stage')
+  assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), false)
+  assert.equal(await page.locator('#experience .build-cursor').count(), 0)
+  await close()
 })

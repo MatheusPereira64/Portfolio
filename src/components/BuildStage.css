@@ -1,0 +1,245 @@
+/* Construção da seção: rascunho tracejado → peça montada. Só vale com .is-armed. */
+.build-stage {
+  --build-layout: #dc143c;
+  --build-copy: #0b7d71;
+  --build-style: #d98a06;
+  --build-wire: rgba(220, 20, 60, 0.55);
+  --build-wire-bg: rgba(220, 20, 60, 0.05);
+
+  position: relative;
+}
+
+[data-theme="dark"] .build-stage {
+  --build-layout: #ff6b86;
+  --build-copy: #2dd4bf;
+  --build-style: #fbbf24;
+  --build-wire: rgba(255, 143, 163, 0.6);
+  --build-wire-bg: rgba(255, 143, 163, 0.06);
+}
+
+/* Ainda não chegou a vez: a peça fica invisível, mas ocupa o mesmo espaço. */
+.build-stage.is-armed [data-build-group]:not([data-build-group-state="done"]) [data-build]:not([data-build-state]) {
+  opacity: 0;
+}
+
+/* Rascunho: caixa tracejada, conteúdo escondido. */
+.build-stage.is-armed [data-build-state="wire"] {
+  outline: 1.5px dashed var(--build-wire);
+  outline-offset: 3px;
+  border-radius: 6px;
+  background-color: var(--build-wire-bg);
+  color: transparent !important;
+}
+
+.build-stage.is-armed [data-build-state="wire"] > *,
+.build-stage.is-armed [data-build-state="wire"]::before {
+  opacity: 0;
+}
+
+/* Montada: o conteúdo entra e o tracejado some. */
+.js .build-stage.is-armed [data-build][data-build-state="built"] {
+  animation: build-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.js .build-stage.is-armed [data-build="frame"][data-build-state="built"] {
+  animation-name: build-frame-in;
+}
+
+@keyframes build-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    outline-color: var(--build-wire);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    outline-color: transparent;
+  }
+}
+
+@keyframes build-frame-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Cursores ---------- */
+
+.build-stage-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.build-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  opacity: 0;
+  transform: translate3d(40px, 40px, 0);
+  transition:
+    transform 0.26s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.3s ease;
+  will-change: transform;
+}
+
+.build-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.build-cursor svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+  transition: transform 0.12s ease;
+}
+
+.build-cursor[data-clicking="true"] svg {
+  transform: scale(0.82);
+}
+
+/* Onda do clique, na ponta do cursor. */
+.build-cursor::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.build-cursor[data-clicking="true"]::before {
+  animation: build-click 0.38s ease-out;
+}
+
+@keyframes build-click {
+  from {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.build-cursor-label {
+  margin-top: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--cursor-color);
+  color: var(--label-ink);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Cor do cursor e tinta do rótulo, com contraste nos dois temas. */
+.build-cursor--layout {
+  --cursor-color: var(--build-layout);
+  --label-ink: #fff;
+}
+
+.build-cursor--copy {
+  --cursor-color: var(--build-copy);
+  --label-ink: #fff;
+}
+
+.build-cursor--style {
+  --cursor-color: var(--build-style);
+  --label-ink: #111;
+}
+
+[data-theme="dark"] .build-cursor {
+  --label-ink: #111;
+}
+
+.build-cursor {
+  color: var(--cursor-color);
+}
+
+/* ---------- Status ---------- */
+
+.build-stage-status {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--build-wire);
+  border-radius: 999px;
+  background: var(--build-wire-bg);
+  color: var(--build-layout);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  transition: opacity 0.6s ease 1.4s;
+}
+
+.build-stage-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: build-pulse 1s ease-in-out infinite;
+}
+
+.build-stage[data-build-status="idle"] .build-stage-status {
+  opacity: 0;
+  transition: none;
+}
+
+.build-stage[data-build-status="done"] .build-stage-status {
+  opacity: 0;
+}
+
+.build-stage[data-build-status="done"] .build-stage-status-dot {
+  animation: none;
+}
+
+@keyframes build-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 640px) {
+  .build-cursor-label {
+    font-size: 10px;
+  }
+
+  .build-stage-status {
+    top: -4px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-stage-overlay {
+    display: none;
+  }
+
+  .build-stage.is-armed [data-build] {
+    opacity: 1 !important;
+    outline: none !important;
+    animation: none !important;
+  }
+}
