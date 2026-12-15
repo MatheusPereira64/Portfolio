@@ -220,8 +220,10 @@ export const LanguageProvider = ({ children }) => {
         course: "Curso"
       },
       certifications: {
-        title: "Certificados e registros",
-        intro: "Softwares registrados no INPI e cursos que concluí.",
+        title: "Reconhecimentos e certificados",
+        intro: "App publicado, softwares registrados no INPI e cursos que concluí.",
+        recognitions: "Reconhecimentos",
+        recognitionEyebrow: "Reconhecimento",
         registrations: "Registros de software no INPI",
         courses: "Certificados",
         view: "Ver certificado",
@@ -406,8 +408,10 @@ export const LanguageProvider = ({ children }) => {
         course: "Course"
       },
       certifications: {
-        title: "Certificates and registrations",
-        intro: "Software registered at INPI and courses I completed.",
+        title: "Recognitions and certificates",
+        intro: "A published app, software registered at INPI and courses I completed.",
+        recognitions: "Recognitions",
+        recognitionEyebrow: "Recognition",
         registrations: "Software registrations at INPI",
         courses: "Certificates",
         view: "View certificate",
@@ -592,8 +596,10 @@ export const LanguageProvider = ({ children }) => {
         course: "Curso"
       },
       certifications: {
-        title: "Certificados y registros",
-        intro: "Softwares registrados en el INPI y cursos que concluí.",
+        title: "Reconocimientos y certificados",
+        intro: "Una app publicada, softwares registrados en el INPI y cursos que concluí.",
+        recognitions: "Reconocimientos",
+        recognitionEyebrow: "Reconocimiento",
         registrations: "Registros de software en el INPI",
         courses: "Certificados",
         view: "Ver certificado",
