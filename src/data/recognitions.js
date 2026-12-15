@@ -24,9 +24,9 @@ export const RECOGNITIONS = [
       es: 'Diga Me disponible en 178 países',
     },
     text: {
-      pt: 'Versão 1.0.0 publicada no Google Play em dezembro de 2026, com aprovação na App Store para o lançamento conjunto. Desenvolvi o app em Flutter e o backend em Firebase na Diga Inova.',
-      en: 'Version 1.0.0 went live on Google Play in December 2026, with App Store approval for a joint launch. I built the Flutter app and the Firebase backend at Diga Inova.',
-      es: 'Versión 1.0.0 publicada en Google Play en diciembre de 2026, con aprobación en la App Store para el lanzamiento conjunto. Desarrollé la app en Flutter y el backend en Firebase en Diga Inova.',
+      pt: 'Versão 1.0.0 publicada no Google Play em dezembro de 2026, com aprovação na App Store para o lançamento conjunto. Na Diga Inova, ajudei a desenvolver e testar features do app em Flutter e do backend em Firebase, além de atuar na publicação e na correção de bugs.',
+      en: 'Version 1.0.0 went live on Google Play in December 2026, with App Store approval for a joint launch. At Diga Inova, I helped build and test features for the Flutter app and the Firebase backend, and worked on the release and bug fixes.',
+      es: 'Versión 1.0.0 publicada en Google Play en diciembre de 2026, con aprobación en la App Store para el lanzamiento conjunto. En Diga Inova, ayudé a desarrollar y probar funciones de la app en Flutter y del backend en Firebase, además de trabajar en la publicación y la corrección de bugs.',
     },
     metrics: [
       { value: '178', label: { pt: 'Países', en: 'Countries', es: 'Países' } },
