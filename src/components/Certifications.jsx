@@ -10,6 +10,7 @@ import {
 import CertificateViewer from './CertificateViewer'
 import Icon from './Icon'
 import { ExternalLinkIcon } from './ProjectModal'
+import Recognitions from './Recognitions'
 import Reveal from './Reveal'
 import './Certifications.css'
 
@@ -112,8 +113,10 @@ const Certifications = () => {
         <Reveal as="h2" className="section-heading">{t.title}</Reveal>
         <Reveal as="p" className="section-intro">{t.intro}</Reveal>
 
+        <Recognitions language={language} title={t.recognitions} eyebrow={t.recognitionEyebrow} />
+
         {groups.map((group) => (
-          <div key={group.key} className="cert-group">
+          <div key={group.key} className="cert-group" id={group.key === 'registrations' ? 'inpi-registrations' : undefined}>
             <h3 className="cert-group-title">
               {group.title}
               <span className="cert-group-count">{group.items.length}</span>
