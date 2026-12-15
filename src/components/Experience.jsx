@@ -172,7 +172,7 @@ const Experience = () => {
 
   return (
     <section className="experience" id="experience" data-lang={language}>
-      <BuildStage className="max-width" labels={t.experience.build}>
+      <BuildStage id="experience" className="max-width" labels={t.experience.build}>
         <div data-build-group="">
           <h2 className="section-heading" data-build="" data-build-role="layout">{t.experience.title}</h2>
           <p className="section-intro" data-build="" data-build-role="copy">{t.experience.intro}</p>
