@@ -197,6 +197,7 @@ export const LanguageProvider = ({ children }) => {
         subtitle: 'Minha jornada',
         intro: 'Do trabalho mais recente aos primeiros sistemas, com as tecnologias usadas em cada etapa.',
         current: 'Atual',
+        build: { roles: { layout: 'layout', copy: 'conteúdo', style: 'estilo' }, building: 'montando a seção', done: 'seção pronta' },
         results: 'Resultados:'
       },
       stats: {
@@ -382,6 +383,7 @@ export const LanguageProvider = ({ children }) => {
         subtitle: 'My journey',
         intro: 'From the most recent work back to the first systems, with the technologies used at each step.',
         current: 'Current',
+        build: { roles: { layout: 'layout', copy: 'copy', style: 'style' }, building: 'building this section', done: 'section ready' },
         results: 'Results:'
       },
       stats: {
@@ -567,6 +569,7 @@ export const LanguageProvider = ({ children }) => {
         subtitle: 'Mi trayectoria',
         intro: 'Del trabajo más reciente a los primeros sistemas, con las tecnologías usadas en cada etapa.',
         current: 'Actual',
+        build: { roles: { layout: 'diseño', copy: 'contenido', style: 'estilo' }, building: 'armando la sección', done: 'sección lista' },
         results: 'Resultados:'
       },
       stats: {

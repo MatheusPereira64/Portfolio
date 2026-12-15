@@ -1,6 +1,6 @@
 import { useLanguage } from '../context/LanguageContext'
 import { getCertificateAssetHref } from '../data/certifications'
-import Reveal from './Reveal'
+import BuildStage from './BuildStage'
 import TimelineCard from './TimelineCard'
 import './Education.css'
 
@@ -70,9 +70,11 @@ const Education = () => {
 
   return (
     <section className="education" id="education" data-lang={language}>
-      <div className="max-width">
-        <Reveal as="h2" className="section-heading">{t.education.title}</Reveal>
-        <Reveal as="p" className="section-intro">{t.education.intro}</Reveal>
+      <BuildStage id="education" className="max-width" labels={t.experience.build}>
+        <div data-build-group="">
+          <h2 className="section-heading" data-build="" data-build-role="layout">{t.education.title}</h2>
+          <p className="section-intro" data-build="" data-build-role="copy">{t.education.intro}</p>
+        </div>
         <ol className="timeline-list">
           {EDUCATION.map((item, index) => (
             <TimelineCard
@@ -85,7 +87,7 @@ const Education = () => {
             />
           ))}
         </ol>
-      </div>
+      </BuildStage>
     </section>
   )
 }

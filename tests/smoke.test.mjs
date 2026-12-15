@@ -41,8 +41,8 @@ async function eventually(read, check, label, timeout = 8000) {
 const heroButton = (page) => page.locator('.hero-actions a').first().innerText()
 
 /** Página nova, sem animações, com erros de console coletados. */
-async function openPage(url = ROOT, locale = 'pt-BR') {
-  const context = await browser.newContext({ locale, reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } })
+async function openPage(url = ROOT, locale = 'pt-BR', reducedMotion = 'reduce') {
+  const context = await browser.newContext({ locale, reducedMotion, viewport: { width: 1280, height: 800 } })
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -146,4 +146,33 @@ test('analytics reconhece currículo e canais de contato', () => {
   assert.equal(classifyLink('https://www.linkedin.com/in/matheus-pereira64/').props.canal, 'linkedin')
   assert.equal(classifyLink('mailto:alguem@example.com').props.canal, 'email')
   assert.equal(classifyLink('#about'), null)
+})
+
+test('Experiência e Formação se montam ao aparecer e terminam sem nada escondido', async () => {
+  const { page, errors, close } = await openPage(ROOT, 'pt-BR', 'no-preference')
+  for (const section of ['#experience', '#education']) {
+    const stage = page.locator(`${section} .build-stage`)
+    assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), true, section)
+    for (const group of await page.locator(`${section} [data-build-group]`).all()) {
+      await group.scrollIntoViewIfNeeded()
+      await eventually(() => group.getAttribute('data-build-group-state'), (state) => state === 'done', `bloco montado em ${section}`, 15000)
+    }
+    // A última peça ainda pode estar terminando a entrada (0,3 s).
+    const countHidden = () =>
+      page.locator(`${section} [data-build], ${section} [data-build] > li`).evaluateAll((nodes) =>
+        nodes.filter((node) => Number(getComputedStyle(node).opacity) < 0.99 || node.dataset.buildState === 'wire').length
+      )
+    await eventually(countHidden, (count) => count === 0, `peças escondidas em ${section}`)
+  }
+  assert.deepEqual(errors, [])
+  await close()
+})
+
+test('com movimento reduzido Experiência e Formação aparecem prontas, sem cursores', async () => {
+  const { page, close } = await openPage()
+  for (const stage of await page.locator('.build-stage').all()) {
+    assert.equal(await stage.evaluate((node) => node.classList.contains('is-armed')), false)
+  }
+  assert.equal(await page.locator('.build-cursor').count(), 0)
+  await close()
 })
