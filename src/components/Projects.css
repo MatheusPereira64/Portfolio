@@ -333,3 +333,101 @@
     transform: none;
   }
 }
+
+/* ---------- Cabeçalho grande: frase de efeito à esquerda, navegação à direita ---------- */
+
+.projects-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 48px;
+}
+
+.projects-eyebrow {
+  color: #b91c3c;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="dark"] .projects-eyebrow {
+  color: #ff8fa3;
+}
+
+.projects-headline {
+  max-width: 14ch;
+  margin-top: 12px;
+  font-size: clamp(40px, 6.2vw, 80px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.projects-head .section-intro {
+  max-width: 58ch;
+}
+
+.projects-head .projects-toolbar {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  text-align: right;
+}
+
+.projects-head .projects-github {
+  margin-left: 0;
+}
+
+/* Os cartões vão até a borda direita da tela, deixando o próximo à vista. */
+.teams .projects-track {
+  margin-top: 40px;
+  margin-right: calc(50% - 50vw);
+  padding-right: 24px;
+  scroll-padding-left: 0;
+}
+
+.teams .project-card {
+  flex-basis: min(760px, 62%);
+}
+
+.teams .project-card-title {
+  font-size: 26px;
+}
+
+@media (max-width: 947px) {
+  .projects-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-head .projects-toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: left;
+  }
+
+  .projects-head .projects-arrows {
+    margin-left: auto;
+  }
+
+  .teams .project-card {
+    flex-basis: 82%;
+  }
+}
+
+@media (max-width: 600px) {
+  .teams .projects-track {
+    margin-top: 28px;
+  }
+
+  .teams .project-card {
+    flex-basis: 88%;
+  }
+
+  .teams .project-card-title {
+    font-size: 21px;
+  }
+}
