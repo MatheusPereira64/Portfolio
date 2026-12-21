@@ -10,6 +10,7 @@ import {
 } from '../data/projects'
 import Icon from './Icon'
 import ProjectModal from './ProjectModal'
+import useDragScroll from '../hooks/useDragScroll'
 import Reveal from './Reveal'
 import './Projects.css'
 
@@ -41,6 +42,7 @@ const Projects = () => {
   const [range, setRange] = useState({ first: 0, visible: 1, atEnd: false })
   const [openId, setOpenId] = useState(null)
   const openerRef = useRef(null)
+  useDragScroll(trackRef)
 
   const projects = useMemo(
     () =>

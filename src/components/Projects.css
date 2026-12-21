@@ -84,6 +84,22 @@
   display: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .projects-track {
+    cursor: grab;
+  }
+}
+
+.projects-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.projects-track.is-dragging .project-card {
+  pointer-events: none;
+}
+
 .projects-track:focus-visible {
   outline-offset: 6px;
 }
