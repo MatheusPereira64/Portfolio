@@ -204,6 +204,27 @@ export const PROJECTS = [
     technologies: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Redis', 'OpenTelemetry'],
   },
   {
+    id: 10,
+    image: 'images/projects/flowdeck.webp',
+    github: 'Flowdeck',
+    title: {
+      pt: 'Flowdeck',
+      en: 'Flowdeck',
+      es: 'Flowdeck',
+    },
+    category: {
+      pt: 'Produtividade com IA · Full stack',
+      en: 'AI productivity · Full stack',
+      es: 'Productividad con IA · Full stack',
+    },
+    description: {
+      pt: 'Kanban local-first com lista, calendário, linha do tempo, documentos, árvores de planos e quadro branco, operado também por agentes de IA (Anthropic, Ollama ou OpenAI) e por um servidor MCP com 31 ferramentas.',
+      en: 'Local-first Kanban with list, calendar, timeline, docs, plan trees and a whiteboard, also driven by AI agents (Anthropic, Ollama or OpenAI) and an MCP server with 31 tools.',
+      es: 'Kanban local-first con lista, calendario, línea de tiempo, documentos, árboles de planes y pizarra, operado también por agentes de IA (Anthropic, Ollama u OpenAI) y por un servidor MCP con 31 herramientas.',
+    },
+    technologies: ['React', 'TypeScript', 'Fastify', 'PostgreSQL', 'Drizzle ORM', 'MCP'],
+  },
+  {
     id: 4,
     image: 'images/projects/cunoku.webp',
     demo: 'https://cunoku.cunokugame.workers.dev/',

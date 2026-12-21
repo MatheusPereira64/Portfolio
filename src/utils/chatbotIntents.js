@@ -52,6 +52,7 @@ const QUICK_REPLY_INTENTS = {
 export const PROJECT_SHORT_NAMES = {
   4: { label: 'Cunoku', terms: ['cunoku'] },
   9: { label: 'TraceMind', terms: ['tracemind', 'trace mind'] },
+  10: { label: 'Flowdeck', terms: ['flowdeck', 'flow deck'] },
   1: { label: 'Manufatura', terms: ['manufatura', 'manufactura', 'manufacturing system'] },
   2: { label: 'Parametrização', terms: ['parametrizacao', 'parametrizacion', 'parameterization'] },
   3: { label: 'Monitoramento', terms: ['monitoramento', 'monitoreo', 'monitoring'] },
