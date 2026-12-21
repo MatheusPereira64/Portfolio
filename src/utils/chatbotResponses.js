@@ -89,17 +89,19 @@ function cvDownloadLinks(language) {
   return [
     {
       type: 'link',
-      label: language === 'pt' ? '📄 CV English' : language === 'es' ? '📄 CV en English' : '📄 CV in English',
+      icon: 'cv',
+      label: language === 'pt' ? 'CV English' : language === 'es' ? 'CV en English' : 'CV in English',
       url: getCvHref('en'),
     },
     {
       type: 'link',
+      icon: 'cv',
       label:
         language === 'pt'
-          ? '📄 CV Português'
+          ? 'CV Português'
           : language === 'es'
-            ? '📄 CV en Portugués'
-            : '📄 CV in Portuguese',
+            ? 'CV en Portugués'
+            : 'CV in Portuguese',
       url: getCvHref('pt'),
     },
   ]
@@ -109,15 +111,15 @@ function contactLinks(language) {
   const phone =
     language === 'en' ? SITE_PROFILE.phoneDisplayEn : SITE_PROFILE.phoneDisplayPt
   return [
-    { type: 'link', label: `📧 ${SITE_PROFILE.email}`, url: `mailto:${SITE_PROFILE.email}` },
-    { type: 'link', label: `📱 ${phone}`, url: `tel:${SITE_PROFILE.phoneTel}` },
-    { type: 'link', label: `💬 ${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
-    { type: 'link', label: `🔗 ${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
-    { type: 'link', label: `🔗 ${L(language, 'github')}`, url: SITE_PROFILE.github },
-    { type: 'scroll', label: `📍 ${L(language, 'goContact')}`, section: 'contact' },
+    { type: 'link', icon: 'email', label: `${SITE_PROFILE.email}`, url: `mailto:${SITE_PROFILE.email}` },
+    { type: 'link', icon: 'phone', label: `${phone}`, url: `tel:${SITE_PROFILE.phoneTel}` },
+    { type: 'link', icon: 'whatsapp', label: `${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
+    { type: 'link', icon: 'linkedin', label: `${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
+    { type: 'link', icon: 'github', label: `${L(language, 'github')}`, url: SITE_PROFILE.github },
+    { type: 'scroll', icon: 'contact', label: `${L(language, 'goContact')}`, section: 'contact' },
     {
       type: 'contact',
-      label: `✉️ ${L(language, 'sendMessage')}`,
+      icon: 'send', label: `${L(language, 'sendMessage')}`,
       subject:
         language === 'pt'
           ? 'Contato via portfólio'
@@ -153,15 +155,17 @@ const builders = {
     links: [
       {
         type: 'link',
-        label: language === 'pt' ? '📄 CV em English' : '📄 CV in English',
+        icon: 'cv',
+        label: language === 'pt' ? 'CV em English' : 'CV in English',
         url: getCvHref('en'),
       },
       {
         type: 'link',
-        label: language === 'pt' ? '📄 CV em Português' : language === 'es' ? '📄 CV en Portugués' : '📄 CV in Portuguese',
+        icon: 'cv',
+        label: language === 'pt' ? 'CV em Português' : language === 'es' ? 'CV en Portugués' : 'CV in Portuguese',
         url: getCvHref('pt'),
       },
-      { type: 'scroll', label: `📍 ${L(language, 'goContact')}`, section: 'contact' },
+      { type: 'scroll', icon: 'contact', label: `${L(language, 'goContact')}`, section: 'contact' },
     ],
     suggestedReplies: ['LinkedIn', 'GitHub', 'WhatsApp'],
   }),
@@ -174,13 +178,13 @@ const builders = {
           ? 'Perfil profesional y publicaciones:'
           : 'Professional profile and posts:',
     links: [
-      { type: 'link', label: `🔗 ${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
+      { type: 'link', icon: 'linkedin', label: `${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
       {
         type: 'link',
-        label: `📝 ${L(language, 'blog')}`,
+        icon: 'write', label: `${L(language, 'blog')}`,
         url: SITE_PROFILE.linkedinActivity,
       },
-      ...(getPublishedPosts().length ? [{ type: 'scroll', label: '📝 Blog', section: 'blog' }] : []),
+      ...(getPublishedPosts().length ? [{ type: 'scroll', icon: 'write', label: 'Blog', section: 'blog' }] : []),
     ],
     suggestedReplies:
       language === 'pt'
@@ -198,13 +202,13 @@ const builders = {
           ? 'Código fuente y repositorios:'
           : 'Source code and repositories:',
     links: [
-      { type: 'link', label: `🔗 ${L(language, 'github')}`, url: SITE_PROFILE.github },
+      { type: 'link', icon: 'github', label: `${L(language, 'github')}`, url: SITE_PROFILE.github },
       {
         type: 'link',
-        label: `🌐 ${L(language, 'openPortfolio')}`,
+        icon: 'external', label: `${L(language, 'openPortfolio')}`,
         url: SITE_PROFILE.portfolioUrl,
       },
-      { type: 'scroll', label: `🚀 ${L(language, 'goProjects')}`, section: 'teams' },
+      { type: 'scroll', icon: 'projects', label: `${L(language, 'goProjects')}`, section: 'teams' },
     ],
     suggestedReplies:
       language === 'pt'
@@ -222,8 +226,8 @@ const builders = {
           ? 'Puedes enviar un mensaje directo por WhatsApp:'
           : 'You can send a direct WhatsApp message:',
     links: [
-      { type: 'link', label: `💬 ${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
-      { type: 'scroll', label: `✉️ ${L(language, 'sendMessage')}`, section: 'contact' },
+      { type: 'link', icon: 'whatsapp', label: `${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
+      { type: 'scroll', icon: 'send', label: `${L(language, 'sendMessage')}`, section: 'contact' },
     ],
     suggestedReplies: labels[language]?.defaultSuggest || labels.en.defaultSuggest,
   }),
@@ -236,8 +240,8 @@ const builders = {
           ? 'Este sitio es el portafolio en línea:'
           : 'This site is the live portfolio:',
     links: [
-      { type: 'link', label: `🌐 ${L(language, 'openPortfolio')}`, url: SITE_PROFILE.portfolioUrl },
-      { type: 'scroll', label: `🚀 ${L(language, 'goProjects')}`, section: 'teams' },
+      { type: 'link', icon: 'external', label: `${L(language, 'openPortfolio')}`, url: SITE_PROFILE.portfolioUrl },
+      { type: 'scroll', icon: 'projects', label: `${L(language, 'goProjects')}`, section: 'teams' },
     ],
     suggestedReplies:
       language === 'pt'
@@ -259,7 +263,7 @@ const builders = {
           : "These are Matheus's projects. Pick one to learn more:"
     return {
       text: `${intro}\n\n${lines}`,
-      links: [{ type: 'scroll', label: `🚀 ${L(language, 'goProjects')}`, section: 'teams' }],
+      links: [{ type: 'scroll', icon: 'projects', label: `${L(language, 'goProjects')}`, section: 'teams' }],
       suggestedReplies: PROJECTS.map((project) => PROJECT_SHORT_NAMES[project.id].label),
     }
   },
@@ -275,8 +279,8 @@ const builders = {
     return {
       text,
       links: [
-        { type: 'scroll', label: `📊 ${L(language, 'goSkills')}`, section: 'skills' },
-        { type: 'scroll', label: `💼 ${L(language, 'goExperience')}`, section: 'experience' },
+        { type: 'scroll', icon: 'skills', label: `${L(language, 'goSkills')}`, section: 'skills' },
+        { type: 'scroll', icon: 'experience', label: `${L(language, 'goExperience')}`, section: 'experience' },
       ],
       suggestedReplies:
         language === 'pt'
@@ -290,11 +294,11 @@ const builders = {
   about: (language) => {
     const k = getKnowledge(language)
     return {
-      text: `${SITE_PROFILE.fullName}\n\n${k.professionalSummary}\n\n${k.availability.status}\n📍 ${k.availability.location}`,
+      text: `${SITE_PROFILE.fullName}\n\n${k.professionalSummary}\n\n${k.availability.status}\n${k.availability.location}`,
       links: [
-        { type: 'scroll', label: `👤 ${L(language, 'goAbout')}`, section: 'about' },
+        { type: 'scroll', icon: 'about', label: `${L(language, 'goAbout')}`, section: 'about' },
         ...cvDownloadLinks(language),
-        { type: 'scroll', label: `📍 ${L(language, 'goContact')}`, section: 'contact' },
+        { type: 'scroll', icon: 'contact', label: `${L(language, 'goContact')}`, section: 'contact' },
       ],
       suggestedReplies: labels[language]?.defaultSuggest || labels.en.defaultSuggest,
     }
@@ -314,8 +318,8 @@ const builders = {
     return {
       text,
       links: [
-        { type: 'scroll', label: `💼 ${L(language, 'goExperience')}`, section: 'experience' },
-        { type: 'link', label: `🔗 ${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
+        { type: 'scroll', icon: 'experience', label: `${L(language, 'goExperience')}`, section: 'experience' },
+        { type: 'link', icon: 'linkedin', label: `${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
       ],
       suggestedReplies:
         language === 'pt'
@@ -340,7 +344,7 @@ const builders = {
     return {
       text,
       links: [
-        { type: 'scroll', label: `🎓 ${L(language, 'goEducation')}`, section: 'education' },
+        { type: 'scroll', icon: 'education', label: `${L(language, 'goEducation')}`, section: 'education' },
         ...cvDownloadLinks(language),
       ],
       suggestedReplies:
@@ -363,7 +367,7 @@ const builders = {
           : `Languages:\n\n${lines}`
     return {
       text,
-      links: [{ type: 'scroll', label: `👤 ${L(language, 'goAbout')}`, section: 'about' }],
+      links: [{ type: 'scroll', icon: 'about', label: `${L(language, 'goAbout')}`, section: 'about' }],
       suggestedReplies:
         language === 'pt'
           ? ['Experiência', 'Contato', 'WhatsApp']
@@ -376,14 +380,14 @@ const builders = {
   availability: (language) => {
     const k = getKnowledge(language)
     const modes = k.availability.workModes.join(', ')
-    const text = `${k.availability.status}\n\n📍 ${k.availability.location}\n🌍 ${modes}\n\n${k.faq.remoteWork}\n\n${k.availability.salaryNote}`
+    const text = `${k.availability.status}\n\n${k.availability.location}\n${modes}\n\n${k.faq.remoteWork}\n\n${k.availability.salaryNote}`
     return {
       text,
       links: [
-        { type: 'link', label: `💬 ${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
+        { type: 'link', icon: 'whatsapp', label: `${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
         {
           type: 'contact',
-          label: `✉️ ${L(language, 'sendMessage')}`,
+          icon: 'send', label: `${L(language, 'sendMessage')}`,
           subject:
             language === 'pt'
               ? 'Oportunidade profissional'
@@ -409,11 +413,11 @@ const builders = {
       links: [
         {
           type: 'link',
-          label: `📝 ${L(language, 'blog')}`,
+          icon: 'write', label: `${L(language, 'blog')}`,
           url: SITE_PROFILE.linkedinActivity,
         },
-        ...(getPublishedPosts().length ? [{ type: 'scroll', label: '📝 Blog', section: 'blog' }] : []),
-        { type: 'link', label: `🔗 ${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
+        ...(getPublishedPosts().length ? [{ type: 'scroll', icon: 'write', label: 'Blog', section: 'blog' }] : []),
+        { type: 'link', icon: 'linkedin', label: `${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
       ],
       suggestedReplies:
         language === 'pt'
@@ -430,8 +434,8 @@ const builders = {
     return {
       text: `${k.faq.industryExperience}\n\n${language === 'pt' ? 'Especializações' : language === 'es' ? 'Especializaciones' : 'Specializations'}: ${specs}`,
       links: [
-        { type: 'scroll', label: `🚀 ${L(language, 'goProjects')}`, section: 'teams' },
-        { type: 'scroll', label: `💼 ${L(language, 'goExperience')}`, section: 'experience' },
+        { type: 'scroll', icon: 'projects', label: `${L(language, 'goProjects')}`, section: 'teams' },
+        { type: 'scroll', icon: 'experience', label: `${L(language, 'goExperience')}`, section: 'experience' },
       ],
       suggestedReplies:
         language === 'pt'
@@ -447,8 +451,8 @@ const builders = {
     return {
       text: `${k.faq.leadership}\n\n${k.faq.currentRole}`,
       links: [
-        { type: 'scroll', label: `💼 ${L(language, 'goExperience')}`, section: 'experience' },
-        { type: 'link', label: `🔗 ${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
+        { type: 'scroll', icon: 'experience', label: `${L(language, 'goExperience')}`, section: 'experience' },
+        { type: 'link', icon: 'linkedin', label: `${L(language, 'linkedin')}`, url: SITE_PROFILE.linkedin },
       ],
       suggestedReplies:
         language === 'pt'
@@ -467,7 +471,7 @@ const builders = {
         ...cvDownloadLinks(language),
         {
           type: 'contact',
-          label: `✉️ ${L(language, 'sendMessage')}`,
+          icon: 'send', label: `${L(language, 'sendMessage')}`,
           subject:
             language === 'pt'
               ? 'Oportunidade profissional'
@@ -495,7 +499,7 @@ const builders = {
     links: [
       {
         type: 'contact',
-        label: `✉️ ${L(language, 'sendMessage')}`,
+        icon: 'send', label: `${L(language, 'sendMessage')}`,
         subject:
           language === 'pt'
             ? 'Mensagem via assistente do portfólio'
@@ -509,7 +513,7 @@ const builders = {
               ? 'Hola Matheus,\n\n'
               : 'Hi Matheus,\n\n',
       },
-      { type: 'link', label: `💬 ${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
+      { type: 'link', icon: 'whatsapp', label: `${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
     ],
     suggestedReplies: [],
   }),
@@ -524,7 +528,7 @@ const builders = {
           : 'These are the services Matheus offers:'
     return {
       text: `${intro}\n\n${lines}`,
-      links: [{ type: 'scroll', label: `🛠️ ${L(language, 'goServices')}`, section: 'services' }],
+      links: [{ type: 'scroll', icon: 'services', label: `${L(language, 'goServices')}`, section: 'services' }],
       suggestedReplies: language === 'pt' ? ['Projetos', 'Contato'] : language === 'es' ? ['Proyectos', 'Contacto'] : ['Projects', 'Contact'],
     }
   },
@@ -536,7 +540,7 @@ const builders = {
     const heading = language === 'pt' ? 'Certificações:' : language === 'es' ? 'Certificaciones:' : 'Certifications:'
     return {
       text: `${heading}\n\n${lines}`,
-      links: [{ type: 'scroll', label: `🎓 ${L(language, 'goAbout')}`, section: 'certifications' }],
+      links: [{ type: 'scroll', icon: 'education', label: `${L(language, 'goAbout')}`, section: 'certifications' }],
       suggestedReplies: labels[language]?.defaultSuggest || labels.en.defaultSuggest,
     }
   },
@@ -544,15 +548,15 @@ const builders = {
   location: (language) => {
     const k = getKnowledge(language)
     return {
-      text: `📍 ${k.availability.location}\n🌍 ${k.availability.workModes.join(', ')}`,
-      links: [{ type: 'scroll', label: `📍 ${L(language, 'goContact')}`, section: 'contact' }],
+      text: `${k.availability.location}\n${k.availability.workModes.join(', ')}`,
+      links: [{ type: 'scroll', icon: 'contact', label: `${L(language, 'goContact')}`, section: 'contact' }],
       suggestedReplies: labels[language]?.defaultSuggest || labels.en.defaultSuggest,
     }
   },
 
   currentRole: (language) => ({
     text: getKnowledge(language).faq.currentRole,
-    links: [{ type: 'scroll', label: `💼 ${L(language, 'goExperience')}`, section: 'experience' }],
+    links: [{ type: 'scroll', icon: 'experience', label: `${L(language, 'goExperience')}`, section: 'experience' }],
     suggestedReplies: labels[language]?.defaultSuggest || labels.en.defaultSuggest,
   }),
 
@@ -585,9 +589,9 @@ const builders = {
     const inpi = project.certificate ? `\n\n${L(language, 'inpi')}` : ''
     const impact = project.impact ? `\n\n${project.impact.value} ${getLocalizedField(project.impact.label, language)}.` : ''
     const links = []
-    if (project.demo) links.push({ type: 'link', label: `🌐 ${L(language, 'viewProject')}`, url: project.demo })
-    if (project.slug) links.push({ type: 'route', label: `📄 ${L(language, 'viewDetails')}`, path: `/projetos/${project.slug}` })
-    if (repo) links.push({ type: 'link', label: `🔗 ${L(language, 'github')}`, url: repo.url })
+    if (project.demo) links.push({ type: 'link', icon: 'external', label: `${L(language, 'viewProject')}`, url: project.demo })
+    if (project.slug) links.push({ type: 'route', icon: 'details', label: `${L(language, 'viewDetails')}`, path: `/projetos/${project.slug}` })
+    if (repo) links.push({ type: 'link', icon: 'github', label: `${L(language, 'github')}`, url: repo.url })
     return {
       text: `${title} (${category})\n\n${getLocalizedField(project.description, language)}${impact}${inpi}\n\nStack: ${project.technologies.join(', ')}`,
       links,
@@ -615,7 +619,7 @@ const builders = {
           : `Yes, Matheus works with ${names}.`
     return {
       text: lines.length ? `${intro}\n\n${lines.join('\n')}` : intro,
-      links: [{ type: 'scroll', label: `📊 ${L(language, 'goSkills')}`, section: 'skills' }],
+      links: [{ type: 'scroll', icon: 'skills', label: `${L(language, 'goSkills')}`, section: 'skills' }],
       suggestedReplies: related.slice(0, 3).map((project) => PROJECT_SHORT_NAMES[project.id].label),
     }
   },
@@ -628,8 +632,8 @@ const builders = {
           ? 'No tengo esa información aquí. Elige uno de los temas de abajo o habla directamente con Matheus.'
           : "I don't have that information here. Pick a topic below or talk to Matheus directly.",
     links: [
-      { type: 'link', label: `💬 ${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
-      { type: 'link', label: `📧 ${SITE_PROFILE.email}`, url: `mailto:${SITE_PROFILE.email}` },
+      { type: 'link', icon: 'whatsapp', label: `${L(language, 'whatsapp')}`, url: getWhatsAppUrl() },
+      { type: 'link', icon: 'email', label: `${SITE_PROFILE.email}`, url: `mailto:${SITE_PROFILE.email}` },
     ],
     suggestedReplies: getDefaultQuickReplies(language),
   }),

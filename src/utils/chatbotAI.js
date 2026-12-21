@@ -17,9 +17,9 @@ function extractLinks(text) {
   const found = text.match(linkRegex)
   if (!found) return links
   found.forEach((url) => {
-    if (url.includes('linkedin.com')) links.push({ label: '🔗 LinkedIn', url })
-    else if (url.includes('github.com')) links.push({ label: '🔗 GitHub', url })
-    else if (url.includes('wa.me')) links.push({ label: '💬 WhatsApp', url })
+    if (url.includes('linkedin.com')) links.push({ icon: 'linkedin', label: 'LinkedIn', url })
+    else if (url.includes('github.com')) links.push({ icon: 'github', label: 'GitHub', url })
+    else if (url.includes('wa.me')) links.push({ icon: 'whatsapp', label: 'WhatsApp', url })
   })
   return links
 }

@@ -10,11 +10,21 @@ import {
 } from '../utils/chatbotResponses'
 import { getAIResponse, isGeminiConfigured, canUseAI } from '../utils/chatbotAI'
 import { handleChatAction } from '../utils/chatbotActions'
+import ChatLinkIcon from './ChatLinkIcon'
 import Icon from './Icon'
 import './Chatbot.css'
 
 const AI_TIMEOUT_MS = 12000
 const NARROW_SCREEN = '(max-width: 480px)'
+/** "Digitando" antes de cada resposta pronta: curto, cresce um pouco com o tamanho do texto. */
+const THINK_MIN_MS = 600
+const THINK_MAX_MS = 1500
+const THINK_REDUCED_MS = 300
+
+const thinkingTime = (text = '') => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return THINK_REDUCED_MS
+  return Math.min(THINK_MAX_MS, THINK_MIN_MS + text.length * 3)
+}
 
 const RestartIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -37,6 +47,7 @@ const Chatbot = ({ isOpen, onClose }) => {
   const [quickReplies, setQuickReplies] = useState([])
   const logRef = useRef(null)
   const inputRef = useRef(null)
+  const thinkTimerRef = useRef(null)
   const { language, translations } = useLanguage()
   const copy = translations[language].nav
 
@@ -94,6 +105,16 @@ const Chatbot = ({ isOpen, onClose }) => {
     })
   }, [messages, isLoading])
 
+  useEffect(() => () => window.clearTimeout(thinkTimerRef.current), [])
+
+  const replyAfterThinking = (payload) => {
+    setIsLoading(true)
+    thinkTimerRef.current = window.setTimeout(() => {
+      pushBotMessage(payload)
+      setIsLoading(false)
+    }, thinkingTime(payload.text))
+  }
+
   const processMessage = async (messageText) => {
     const trimmed = messageText.trim()
     if (!trimmed || isLoading) return
@@ -104,13 +125,13 @@ const Chatbot = ({ isOpen, onClose }) => {
 
     const query = detectQuery(trimmed, language)
     if (query) {
-      pushBotMessage(getStructuredResponse(query, language))
+      replyAfterThinking(getStructuredResponse(query, language))
       return
     }
 
     const tryAI = shouldTryAI(trimmed) && canUseAI() && isGeminiConfigured()
     if (!tryAI) {
-      pushBotMessage(getStructuredResponse('default', language))
+      replyAfterThinking(getStructuredResponse('default', language))
       return
     }
 
@@ -159,6 +180,7 @@ const Chatbot = ({ isOpen, onClose }) => {
           className="message-link"
           onClick={() => runAction({ type: 'scroll', section: link.section })}
         >
+          <ChatLinkIcon name={link.icon} />
           {link.label}
         </button>
       )
@@ -171,6 +193,7 @@ const Chatbot = ({ isOpen, onClose }) => {
           className="message-link"
           onClick={() => runAction({ type: 'route', path: link.path })}
         >
+          <ChatLinkIcon name={link.icon} />
           {link.label}
         </button>
       )
@@ -189,6 +212,7 @@ const Chatbot = ({ isOpen, onClose }) => {
             })
           }
         >
+          <ChatLinkIcon name={link.icon} />
           {link.label}
         </button>
       )
@@ -203,6 +227,7 @@ const Chatbot = ({ isOpen, onClose }) => {
           rel={external ? 'noopener noreferrer' : undefined}
           className="message-link"
         >
+          <ChatLinkIcon name={link.icon} />
           {link.label}
         </a>
       )
