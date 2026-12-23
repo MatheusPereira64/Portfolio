@@ -329,3 +329,16 @@ html.tab-hidden .hero-particles-layer {
   }
 }
 
+/* Terminada a digitação, o cursor some sem deslocar o texto. */
+.home .hero-roles-caret.is-done {
+  visibility: hidden;
+  animation: none;
+}
+
+/* Movimento reduzido: a lista inteira, em tamanho de texto corrido. */
+.home .hero-roles.is-static {
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: 18px;
+  text-wrap: balance;
+}

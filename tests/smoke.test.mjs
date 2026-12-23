@@ -8,9 +8,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
+import { TYPED_ROLES } from '../src/constants/typedRoles.js'
 import { classifyLink } from '../src/utils/analytics.js'
 
-const PORT = 4179
+/** SMOKE_PORT permite rodar partes dos testes em paralelo (--test-name-pattern). */
+const PORT = Number(process.env.SMOKE_PORT) || 4179
 const ROOT = `http://localhost:${PORT}/Portfolio/`
 
 let server
@@ -165,6 +167,34 @@ test('Experiência e Formação se montam ao aparecer e terminam sem nada escond
     await eventually(countHidden, (count) => count === 0, `peças escondidas em ${section}`)
   }
   assert.deepEqual(errors, [])
+  await close()
+})
+
+test('os títulos do início passam uma vez e param no cargo principal', async () => {
+  const { page, close } = await openPage(ROOT, 'pt-BR', 'no-preference')
+  // Temporizadores 20 vezes mais rápidos: a passada completa leva uns 35 s em tempo real.
+  await page.addInitScript(() => {
+    const real = window.setTimeout.bind(window)
+    window.setTimeout = (fn, ms = 0, ...args) => real(fn, ms / 20, ...args)
+    window.rolesSeen = []
+    new MutationObserver(() => {
+      const text = document.querySelector('.hero-roles-word')?.textContent
+      if (text && window.rolesSeen.at(-1) !== text) window.rolesSeen.push(text)
+    }).observe(document, { subtree: true, childList: true, characterData: true })
+  })
+  await page.reload()
+  await page.locator('.hero-roles-caret.is-done').waitFor({ state: 'attached', timeout: 20000 })
+  const seen = await page.evaluate(() => window.rolesSeen)
+  for (const role of TYPED_ROLES.pt) assert.ok(seen.includes(role), role)
+  assert.equal(seen.at(-1), TYPED_ROLES.pt[0])
+  await page.waitForTimeout(500)
+  assert.equal(await page.evaluate(() => window.rolesSeen.length), seen.length, 'continuou digitando')
+  await close()
+})
+
+test('com movimento reduzido a lista de títulos aparece inteira', async () => {
+  const { page, close } = await openPage()
+  assert.equal(await page.locator('.hero-roles').innerText(), `Eu sou ${TYPED_ROLES.pt.join(', ')}`)
   await close()
 })
 
