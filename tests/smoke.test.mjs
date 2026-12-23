@@ -9,11 +9,15 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { TYPED_ROLES } from '../src/constants/typedRoles.js'
+import { CERTIFICATIONS } from '../src/data/certifications.js'
+import { PROJECTS } from '../src/data/projects.js'
 import { classifyLink } from '../src/utils/analytics.js'
 
 /** SMOKE_PORT permite rodar partes dos testes em paralelo (--test-name-pattern). */
 const PORT = Number(process.env.SMOKE_PORT) || 4179
 const ROOT = `http://localhost:${PORT}/Portfolio/`
+
+const CASE_STUDIES = PROJECTS.filter((project) => project.slug)
 
 let server
 let browser
@@ -78,7 +82,27 @@ test('as páginas de idioma têm prévia de link própria', () => {
   assert.match(es, /<meta property="og:locale" content="es_ES" \/>/)
   assert.match(es, /<link rel="canonical" href="https:\/\/matheuspereira64\.github\.io\/Portfolio\/es\/" \/>/)
   const sitemap = readFileSync('docs/sitemap.xml', 'utf8')
-  assert.equal(sitemap.match(/<loc>/g).length, 3)
+  assert.equal(sitemap.match(/<loc>/g).length, 3 + CASE_STUDIES.length)
+})
+
+test('cada estudo de caso tem página própria e abre pelo link direto', async () => {
+  for (const { slug } of CASE_STUDIES) {
+    const html = readFileSync(`docs/projetos/${slug}/index.html`, 'utf8')
+    assert.ok(html.includes(`<link rel="canonical" href="https://matheuspereira64.github.io/Portfolio/projetos/${slug}/" />`), slug)
+  }
+  const { page, errors, close } = await openPage(`${ROOT}projetos/${CASE_STUDIES[0].slug}/`)
+  assert.equal(await page.locator('h1').first().innerText(), CASE_STUDIES[0].title.pt)
+  assert.deepEqual(errors, [])
+  await close()
+})
+
+test('cada projeto do ITEGAM abre o certificado do próprio software', () => {
+  const fileOf = (id) => CERTIFICATIONS.find((cert) => cert.id === id).file
+  const certificateOf = (slug) => PROJECTS.find((project) => project.slug === slug).certificate
+  assert.equal(certificateOf('parametrizacao-de-maquinas-com-ia'), 'certificado-crpc-inpi-03.pdf')
+  assert.equal(certificateOf('monitoramento-de-producao'), 'certificado-crpc-inpi-02.pdf')
+  assert.equal(fileOf('crpc-2'), certificateOf('parametrizacao-de-maquinas-com-ia'))
+  assert.equal(fileOf('crpc-3'), certificateOf('monitoramento-de-producao'))
 })
 
 test('trocar o idioma muda textos e título da aba', async () => {

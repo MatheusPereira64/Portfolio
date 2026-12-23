@@ -9,7 +9,7 @@ export const SKILL_GROUPS = [
   {
     id: 'backend',
     label: { pt: 'Backend', en: 'Backend', es: 'Backend' },
-    items: ['Node.js', 'Python', 'Java', 'REST APIs', 'Spring Boot', 'Express'],
+    items: ['Node.js', 'Python', 'Java', 'REST APIs', 'Express'],
   },
   {
     id: 'mobile',
@@ -24,7 +24,7 @@ export const SKILL_GROUPS = [
   {
     id: 'devops',
     label: { pt: 'DevOps', en: 'DevOps', es: 'DevOps' },
-    items: ['Docker', 'Git', 'AWS', 'CI/CD'],
+    items: ['Docker', 'Git', 'CI/CD'],
   },
   {
     id: 'industry',

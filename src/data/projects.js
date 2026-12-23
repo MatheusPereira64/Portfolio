@@ -73,14 +73,6 @@ export const PROJECTS = [
   {
     id: 2,
     slug: 'parametrizacao-de-maquinas-com-ia',
-    impact: {
-      value: '90%',
-      label: {
-        pt: 'de melhoria na precisão dos processos',
-        en: 'improvement in process accuracy',
-        es: 'de mejora en la precisión de los procesos',
-      },
-    },
     category: {
       pt: 'Indústria 4.0',
       en: 'Industry 4.0',
@@ -124,19 +116,11 @@ export const PROJECTS = [
       'Data Analytics',
       'Industry 4.0',
     ],
-    certificate: 'certificado-crpc-inpi-02.pdf',
+    certificate: 'certificado-crpc-inpi-03.pdf',
   },
   {
     id: 3,
     slug: 'monitoramento-de-producao',
-    impact: {
-      value: '90%',
-      label: {
-        pt: 'de melhoria na eficiência do monitoramento',
-        en: 'improvement in monitoring efficiency',
-        es: 'de mejora en la eficiencia del monitoreo',
-      },
-    },
     category: {
       pt: 'Indústria 4.0',
       en: 'Industry 4.0',
@@ -180,7 +164,7 @@ export const PROJECTS = [
       'Data Visualization',
       'Industry 4.0',
     ],
-    certificate: 'certificado-crpc-inpi-03.pdf',
+    certificate: 'certificado-crpc-inpi-02.pdf',
   },
   {
     id: 9,

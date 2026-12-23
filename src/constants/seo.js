@@ -47,10 +47,13 @@ export const pageUrl = (language) => `${SITE_URL}${SEO[language].path}`
 const escapeHtml = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-/** Bloco de <head> de um idioma: título, descrição, canônica, hreflang, Open Graph e Twitter. */
-export function renderSeoTags(language) {
-  const page = SEO[language]
-  const url = pageUrl(language)
+/**
+ * Bloco de <head> de um idioma: título, descrição, canônica, hreflang, Open Graph e Twitter.
+ * `entry` ({ path, title, description }) descreve um estudo de caso, que tem um endereço só para os três idiomas.
+ */
+export function renderSeoTags(language, entry) {
+  const page = { ...SEO[language], ...entry }
+  const url = entry ? `${SITE_URL}${entry.path}` : pageUrl(language)
   const e = escapeHtml
   const alternates = SEO_LANGUAGES.map(
     (lang) => `<link rel="alternate" hreflang="${SEO[lang].htmlLang}" href="${pageUrl(lang)}" />`
@@ -63,8 +66,7 @@ export function renderSeoTags(language) {
     `<title>${e(page.title)}</title>`,
     `<meta name="description" content="${e(page.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
-    ...alternates,
-    `<link rel="alternate" hreflang="x-default" href="${pageUrl('pt')}" />`,
+    ...(entry ? [] : [...alternates, `<link rel="alternate" hreflang="x-default" href="${pageUrl('pt')}" />`]),
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="Matheus Pereira" />',
     `<meta property="og:locale" content="${page.ogLocale}" />`,
@@ -86,13 +88,13 @@ export function renderSeoTags(language) {
   ].join('\n    ')
 }
 
-/** sitemap.xml com as três versões ligadas entre si por hreflang. */
-export function renderSitemap() {
+/** sitemap.xml: as três versões da home, ligadas por hreflang, e os estudos de caso. */
+export function renderSitemap(pages = []) {
   const links = SEO_LANGUAGES.map(
     (lang) => `    <xhtml:link rel="alternate" hreflang="${SEO[lang].htmlLang}" href="${pageUrl(lang)}" />`
   ).join('\n')
   const urls = SEO_LANGUAGES.map(
     (lang) => `  <url>\n    <loc>${pageUrl(lang)}</loc>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('pt')}" />\n  </url>`
-  ).join('\n')
+  ).concat(pages.map((page) => `  <url>\n    <loc>${SITE_URL}${page}</loc>\n  </url>`)).join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
 }

@@ -26,8 +26,6 @@ export const SKILLS = [
   { name: 'MongoDB' },
   { name: 'Docker' },
   { name: 'Git' },
-  { name: 'AWS' },
-  { name: 'Spring Boot' },
   { name: 'CI/CD' },
   { name: 'Flutter' },
   { name: 'Dart' },
@@ -131,12 +129,12 @@ const knowledge = {
     education: [
       { title: 'Bacharelado em Engenharia da Computação', institution: 'FAMETRO', period: '2019 — 2024' },
       { title: 'Análise e Desenvolvimento de Sistemas', institution: 'ITEGAM', period: '2023 — 2024' },
-      { title: 'Inglês Fluente — C1', institution: 'ICBEU', period: '2019' },
+      { title: 'Inglês, nível avançado', institution: 'ICBEU', period: '2019' },
       { title: 'Lógica e Programação WEB — Full Stack', institution: 'Flexpeak', period: '2023' },
     ],
     languages: [
       { name: 'Português', level: 'Nativo' },
-      { name: 'Inglês', level: 'Fluente (C1 — ICBEU)' },
+      { name: 'Inglês', level: 'Avançado (ICBEU)' },
       { name: 'Espanhol', level: 'Intermediário (site trilíngue)' },
     ],
     blogNote:
@@ -234,12 +232,12 @@ const knowledge = {
     education: [
       { title: 'Bachelor of Computer Engineering', institution: 'FAMETRO', period: '2019 — 2024' },
       { title: 'Systems Analysis and Development', institution: 'ITEGAM', period: '2023 — 2024' },
-      { title: 'Fluent English — C1', institution: 'ICBEU', period: '2019' },
+      { title: 'English, advanced level', institution: 'ICBEU', period: '2019' },
       { title: 'WEB Logic and Programming — Full Stack', institution: 'Flexpeak', period: '2023' },
     ],
     languages: [
       { name: 'Portuguese', level: 'Native' },
-      { name: 'English', level: 'Fluent (C1 — ICBEU)' },
+      { name: 'English', level: 'Advanced (ICBEU)' },
       { name: 'Spanish', level: 'Intermediate (trilingual site)' },
     ],
     blogNote: 'Posts and articles are on LinkedIn. I can share the profile or open the Blog section.',
@@ -338,12 +336,12 @@ const knowledge = {
     education: [
       { title: 'Licenciatura en Ingeniería de Computación', institution: 'FAMETRO', period: '2019 — 2024' },
       { title: 'Análisis y Desarrollo de Sistemas', institution: 'ITEGAM', period: '2023 — 2024' },
-      { title: 'Inglés Fluido — C1', institution: 'ICBEU', period: '2019' },
+      { title: 'Inglés, nivel avanzado', institution: 'ICBEU', period: '2019' },
       { title: 'Lógica y Programación WEB — Full Stack', institution: 'Flexpeak', period: '2023' },
     ],
     languages: [
       { name: 'Portugués', level: 'Nativo' },
-      { name: 'Inglés', level: 'Fluido (C1 — ICBEU)' },
+      { name: 'Inglés', level: 'Avanzado (ICBEU)' },
       { name: 'Español', level: 'Intermedio (sitio trilingüe)' },
     ],
     blogNote: 'Artículos y publicaciones están en LinkedIn.',

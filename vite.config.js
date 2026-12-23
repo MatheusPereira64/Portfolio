@@ -3,18 +3,26 @@ import react from '@vitejs/plugin-react'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { SEO, SEO_LANGUAGES, renderSeoTags, renderSitemap } from './src/constants/seo.js'
+import { PROJECTS, getLocalizedField } from './src/data/projects.js'
 
 const OUT_DIR = 'docs'
 const SEO_BLOCK = /<!-- seo:start -->[\s\S]*?<!-- seo:end -->/
 
-const withLanguage = (html, language) =>
+/** Estudos de caso: sem arquivo próprio, o GitHub Pages responderia 404 no link direto. */
+const CASE_STUDIES = PROJECTS.filter((project) => project.slug).map((project) => ({
+  path: `projetos/${project.slug}/`,
+  title: `${getLocalizedField(project.title, 'pt')} | Matheus Pereira`,
+  description: getLocalizedField(project.description, 'pt'),
+}))
+
+const withLanguage = (html, language, entry) =>
   html
-    .replace(SEO_BLOCK, `<!-- seo:start -->\n    ${renderSeoTags(language)}\n    <!-- seo:end -->`)
+    .replace(SEO_BLOCK, () => `<!-- seo:start -->\n    ${renderSeoTags(language, entry)}\n    <!-- seo:end -->`)
     .replace(/<html lang="[^"]*">/, `<html lang="${SEO[language].htmlLang}">`)
 
 /**
  * Prévia de link por idioma: a raiz sai em português e o build grava
- * /en/index.html e /es/index.html com as tags do idioma, mais o sitemap.xml.
+ * /en/, /es/ e /projetos/<slug>/ com as próprias tags, mais o sitemap.xml.
  */
 const languagePages = () => {
   let isBuild = false
@@ -35,7 +43,12 @@ const languagePages = () => {
         mkdirSync(dir, { recursive: true })
         writeFileSync(path.join(dir, 'index.html'), withLanguage(html, language))
       }
-      writeFileSync(path.join(outDir, 'sitemap.xml'), renderSitemap())
+      for (const entry of CASE_STUDIES) {
+        const dir = path.join(outDir, entry.path)
+        mkdirSync(dir, { recursive: true })
+        writeFileSync(path.join(dir, 'index.html'), withLanguage(html, 'pt', entry))
+      }
+      writeFileSync(path.join(outDir, 'sitemap.xml'), renderSitemap(CASE_STUDIES.map((entry) => entry.path)))
     },
   }
 }

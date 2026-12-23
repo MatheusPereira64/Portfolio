@@ -46,7 +46,7 @@ export const RECOGNITIONS = [
   },
   {
     id: 'inpi',
-    year: '2025',
+    year: '2026',
     preview: {
       kind: 'documents',
       address: { pt: 'Registros de programa de computador · INPI', en: 'Computer program registrations · INPI', es: 'Registros de programa de computadora · INPI' },
@@ -64,7 +64,7 @@ export const RECOGNITIONS = [
     },
     metrics: [
       { value: String(countInpiRegistrations()), label: { pt: 'Registros', en: 'Registrations', es: 'Registros' } },
-      { value: '2025', label: { pt: 'Ano do registro', en: 'Year registered', es: 'Año del registro' } },
+      { value: '2026', label: { pt: 'Ano do registro', en: 'Year registered', es: 'Año del registro' } },
     ],
     links: [
       {
