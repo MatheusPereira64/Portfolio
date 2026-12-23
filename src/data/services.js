@@ -1,8 +1,9 @@
-/** Serviços oferecidos. Cada um se apoia em experiência ou projeto já citado no site. */
+/** Serviços oferecidos. `project` é o id do projeto que comprova cada um (data/projects.js). */
 export const SERVICES = [
   {
     id: 'web',
     icon: 'web',
+    project: 6,
     title: { pt: 'Sistemas web e sites', en: 'Web systems and websites', es: 'Sistemas web y sitios' },
     description: {
       pt: 'Aplicações completas e sites responsivos com React, Vue.js e Node.js, da definição de requisitos ao deploy.',
@@ -13,6 +14,7 @@ export const SERVICES = [
   {
     id: 'dashboards',
     icon: 'chart',
+    project: 3,
     title: { pt: 'Dashboards e indicadores', en: 'Dashboards and KPIs', es: 'Dashboards e indicadores' },
     description: {
       pt: 'Painéis para acompanhar indicadores como OEE, FPY, produtividade e qualidade, com dados em tempo real.',
@@ -23,6 +25,7 @@ export const SERVICES = [
   {
     id: 'integrations',
     icon: 'plug',
+    project: 1,
     title: { pt: 'APIs e integrações', en: 'APIs and integrations', es: 'APIs e integraciones' },
     description: {
       pt: 'APIs REST, modelagem de banco de dados e integração entre sistemas, equipamentos e dispositivos IoT.',
@@ -33,6 +36,7 @@ export const SERVICES = [
   {
     id: 'apps',
     icon: 'phone',
+    project: 7,
     title: { pt: 'Aplicativos e PWAs', en: 'Apps and PWAs', es: 'Aplicaciones y PWAs' },
     description: {
       pt: 'Aplicativos para celular e desktop e PWAs que funcionam bem em diferentes telas, como agendamento e finanças.',
@@ -43,21 +47,12 @@ export const SERVICES = [
   {
     id: 'ai',
     icon: 'spark',
+    project: 5,
     title: { pt: 'Automação e IA', en: 'Automation and AI', es: 'Automatización e IA' },
     description: {
       pt: 'Agentes de atendimento e modelos que apoiam decisões, com regras claras e confirmação antes de agir.',
       en: 'Support agents and models that assist decisions, with clear rules and confirmation before acting.',
       es: 'Agentes de atención y modelos que apoyan decisiones, con reglas claras y confirmación antes de actuar.',
-    },
-  },
-  {
-    id: 'maintenance',
-    icon: 'tools',
-    title: { pt: 'Manutenção e evolução', en: 'Maintenance and evolution', es: 'Mantenimiento y evolución' },
-    description: {
-      pt: 'Suporte a aplicações existentes, ajustes em bancos SQL Server e melhoria contínua de sistemas internos.',
-      en: 'Support for existing applications, SQL Server adjustments and continuous improvement of internal systems.',
-      es: 'Soporte a aplicaciones existentes, ajustes en bases SQL Server y mejora continua de sistemas internos.',
     },
   },
 ]

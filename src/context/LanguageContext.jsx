@@ -143,7 +143,9 @@ export const LanguageProvider = ({ children }) => {
       services: {
         title: 'Meus serviços',
         subtitle: 'O que eu ofereço',
-        intro: 'O que posso construir ou melhorar para a sua empresa ou o seu projeto.'
+        intro: 'O que posso construir ou melhorar para a sua empresa ou o seu projeto.',
+        proof: 'Projeto',
+        viewProject: 'Ver projeto'
       },
       skills: {
         title: 'Meus talentos',
@@ -334,7 +336,9 @@ export const LanguageProvider = ({ children }) => {
       services: {
         title: 'My services',
         subtitle: 'What I offer',
-        intro: 'What I can build or improve for your company or project.'
+        intro: 'What I can build or improve for your company or project.',
+        proof: 'Project',
+        viewProject: 'View project'
       },
       skills: {
         title: 'My skills',
@@ -525,7 +529,9 @@ export const LanguageProvider = ({ children }) => {
       services: {
         title: 'Mis servicios',
         subtitle: 'Lo que ofrezco',
-        intro: 'Lo que puedo construir o mejorar para tu empresa o tu proyecto.'
+        intro: 'Lo que puedo construir o mejorar para tu empresa o tu proyecto.',
+        proof: 'Proyecto',
+        viewProject: 'Ver proyecto'
       },
       skills: {
         title: 'Mis talentos',

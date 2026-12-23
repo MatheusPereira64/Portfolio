@@ -140,6 +140,23 @@ test('visualizador de certificado abre e fecha pelo X', async () => {
   await close()
 })
 
+test('Serviços troca a demonstração e o projeto, também pelo teclado', async () => {
+  const { page, errors, close } = await openPage()
+  const tabs = page.locator('.services-tab')
+  const proof = page.locator('.service-proof strong')
+  const titles = new Set([await proof.innerText()])
+  await tabs.first().focus()
+  for (let index = 1; index < await tabs.count(); index += 1) {
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await tabs.nth(index).getAttribute('aria-selected'), 'true')
+    assert.ok(await page.locator('.service-link').getAttribute('href'))
+    titles.add(await proof.innerText())
+  }
+  assert.equal(titles.size, await tabs.count(), 'cada serviço mostra um projeto diferente')
+  assert.deepEqual(errors, [])
+  await close()
+})
+
 test('formulário vazio não envia e marca os campos', async () => {
   const { page, close } = await openPage()
   const submit = page.locator('.contact-form button[type="submit"]')
