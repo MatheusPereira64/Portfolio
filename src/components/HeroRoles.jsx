@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { TYPED_ROLES } from '../constants/typedRoles'
+import { prefersReducedMotion, useMotionPaused } from '../utils/motion'
 
 const TYPE_MS = 85
 const DELETE_MS = 45
@@ -9,14 +10,13 @@ const GAP_MS = 350
 /**
  * "Eu sou <título>": passa uma vez pelos títulos e para no primeiro, o cargo principal.
  * Leitores de tela recebem a lista completa uma vez, sem anunciar cada letra.
- * Com prefers-reduced-motion, a lista completa aparece como texto parado.
+ * Pausado, mostra o título atual inteiro. Com prefers-reduced-motion, a lista completa aparece como texto parado.
  */
 const HeroRoles = ({ prefix, language, startDelay = 0 }) => {
   const roles = TYPED_ROLES[language] || TYPED_ROLES.en
   const [state, setState] = useState({ index: 0, length: 0, deleting: false })
-  const [reduced] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
+  const [reduced] = useState(prefersReducedMotion)
+  const paused = useMotionPaused()
 
   useEffect(() => {
     setState({ index: 0, length: 0, deleting: false })
@@ -27,7 +27,7 @@ const HeroRoles = ({ prefix, language, startDelay = 0 }) => {
   const isDone = state.index === roles.length && state.length === role.length
 
   useEffect(() => {
-    if (reduced || isDone) return undefined
+    if (reduced || paused || isDone) return undefined
     let delay = state.deleting ? DELETE_MS : TYPE_MS
     let next
     if (!state.deleting && state.length < role.length) {
@@ -44,7 +44,7 @@ const HeroRoles = ({ prefix, language, startDelay = 0 }) => {
     }
     const id = window.setTimeout(() => setState(next), delay)
     return () => window.clearTimeout(id)
-  }, [state, role, isDone, reduced, startDelay])
+  }, [state, role, isDone, reduced, paused, startDelay])
 
   if (reduced) {
     return (
@@ -59,7 +59,7 @@ const HeroRoles = ({ prefix, language, startDelay = 0 }) => {
       <span className="sr-only">{`${prefix} ${roles.join(', ')}`}</span>
       <span aria-hidden="true">
         {prefix}{' '}
-        <span className="hero-roles-word">{role.slice(0, state.length)}</span>
+        <span className="hero-roles-word">{paused ? role : role.slice(0, state.length)}</span>
         <span className={`hero-roles-caret${isDone ? ' is-done' : ''}`} />
       </span>
     </p>

@@ -216,6 +216,33 @@ test('os títulos do início passam uma vez e param no cargo principal', async (
   await close()
 })
 
+test('o botão de pausar para as animações, guarda a escolha e some com movimento reduzido', async () => {
+  const { page, close } = await openPage(ROOT, 'pt-BR', 'no-preference')
+  const running = () => page.evaluate(() =>
+    document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).length)
+  const toggle = page.locator('.motion-toggle')
+  await eventually(running, (count) => count > 0, 'animações rodando')
+  await toggle.click()
+  await eventually(running, (count) => count === 0, 'animações paradas')
+  const word = await page.locator('.hero-roles-word').textContent()
+  assert.ok(TYPED_ROLES.pt.includes(word), word)
+  await page.waitForTimeout(700)
+  assert.equal(await page.locator('.hero-roles-word').textContent(), word)
+  // As seções que se montam ao aparecer já ficam prontas, agora e na próxima visita.
+  const armed = page.locator('.build-stage.is-armed')
+  await eventually(() => armed.count(), (count) => count === 0, 'seções prontas')
+  await page.reload()
+  assert.equal(await toggle.getAttribute('aria-label'), 'Retomar animações')
+  assert.equal(await armed.count(), 0)
+  await toggle.click()
+  await eventually(running, (count) => count > 0, 'animações retomadas')
+  await close()
+
+  const reduced = await openPage()
+  assert.equal(await reduced.page.locator('.motion-toggle').count(), 0)
+  await reduced.close()
+})
+
 test('com movimento reduzido a lista de títulos aparece inteira', async () => {
   const { page, close } = await openPage()
   assert.equal(await page.locator('.hero-roles').innerText(), `Eu sou ${TYPED_ROLES.pt.join(', ')}`)

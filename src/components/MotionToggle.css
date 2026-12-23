@@ -1,0 +1,60 @@
+/* Discreto, no canto do início: não disputa atenção com o conteúdo. */
+.motion-toggle {
+  position: absolute;
+  right: 30px;
+  bottom: 24px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.motion-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.motion-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+  .motion-toggle {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* ---------- O que para quando as animações estão pausadas ---------- */
+
+html.motion-paused .hero-particles-layer,
+html.motion-paused .about-portrait-stage,
+html.motion-paused .about-portrait-screen,
+html.motion-paused .about-portrait-scan {
+  animation-play-state: paused;
+}
+
+html.motion-paused .hero-roles-caret,
+html.motion-paused .code-window,
+html.motion-paused .code-caret,
+html.motion-paused .code-line.is-typing,
+html.motion-paused .footer-reply-dot::after {
+  animation: none;
+}
+
+/* O código aparece pronto, sem nada pela metade. */
+html.motion-paused .code-line.is-typing {
+  width: auto;
+}
+
+html.motion-paused .footer-reply-dot::after {
+  display: none;
+}

@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { goToSection } from '../utils/routes'
 import CodeWindow from './CodeWindow'
 import HeroRoles from './HeroRoles'
+import MotionToggle from './MotionToggle'
 import './Home.css'
 
 const DOTS_A = [
@@ -83,6 +84,7 @@ const Home = ({ typingDelay = 0.3 }) => {
           </div>
         </div>
       </div>
+      <MotionToggle labels={t.home.motion} />
     </section>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useMotionPaused } from '../utils/motion'
 import './BuildStage.css'
 
 /**
@@ -38,8 +39,14 @@ const CursorIcon = () => (
 const BuildStage = ({ id, as: Component = 'div', className = '', labels, children }) => {
   const stageRef = useRef(null)
   const cursorRefs = useRef({})
-  const [armed] = useState(() => !builtStages.has(id) && !prefersReducedMotion())
+  const paused = useMotionPaused()
+  const [armed, setArmed] = useState(() => !paused && !builtStages.has(id) && !prefersReducedMotion())
   const [status, setStatus] = useState(armed ? 'idle' : 'done')
+
+  // Animações pausadas: a seção aparece pronta e não volta a ser construída depois.
+  useEffect(() => {
+    if (paused) setArmed(false)
+  }, [paused])
 
   useEffect(() => {
     if (!armed) return undefined
