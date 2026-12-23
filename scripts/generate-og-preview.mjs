@@ -89,7 +89,7 @@ const HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
     <h1>Matheus Pereira</h1>
     <p class="role">Full Stack Software Engineer</p>
     <p class="stack">React · Vue.js · TypeScript · Node.js · Industry 4.0</p>
-    <span class="badge">3 software registrations at INPI</span>
+    <span class="badge">5 software registrations at INPI</span>
   </div>
 </body></html>`
 

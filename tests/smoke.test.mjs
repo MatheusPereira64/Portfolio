@@ -157,6 +157,18 @@ test('Serviços troca a demonstração e o projeto, também pelo teclado', async
   await close()
 })
 
+test('Reconhecimentos mostram cinco registros distintos e os artigos com DOI', async () => {
+  const { page, errors, close } = await openPage()
+  const files = await page.locator('#inpi-registrations a.cert-card-action').evaluateAll((links) => links.map((link) => link.href))
+  assert.equal(new Set(files).size, 5)
+  for (const file of files) assert.equal((await page.request.get(file)).status(), 200, file)
+  const articles = await page.locator('.is-articles a').evaluateAll((links) => links.map((link) => link.href))
+  assert.equal(new Set(articles).size, 3)
+  assert.ok(articles.every((href) => href.startsWith('https://doi.org/10.5935/jetia.')))
+  assert.deepEqual(errors, [])
+  await close()
+})
+
 test('formulário vazio não envia e marca os campos', async () => {
   const { page, close } = await openPage()
   const submit = page.locator('.contact-form button[type="submit"]')

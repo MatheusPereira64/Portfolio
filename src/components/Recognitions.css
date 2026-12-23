@@ -18,6 +18,22 @@
   border-left: 1px solid var(--cert-line);
 }
 
+/* Terceiro cartão: largura inteira, prévia à esquerda e texto à direita. */
+.recog-card.is-wide {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+  align-items: center;
+  padding: 28px 0;
+  border-top: 1px solid var(--cert-line);
+  border-left: 0;
+}
+
+.recog-card.is-wide .recog-eyebrow {
+  margin-top: 0;
+}
+
 /* ---------- Janela ---------- */
 
 .recog-window {
@@ -78,17 +94,66 @@
   object-position: top left;
 }
 
-/* Os três registros em leque, como folhas sobre a mesa. */
+.recog-window-body.is-articles {
+  aspect-ratio: auto;
+  padding: 6px 20px;
+}
+
+.is-articles ul {
+  list-style: none;
+}
+
+.is-articles li {
+  padding: 14px 0;
+}
+
+.is-articles li + li {
+  border-top: 1px solid var(--cert-line);
+}
+
+.is-articles a {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--cert-line);
+  text-underline-offset: 4px;
+}
+
+.is-articles a svg {
+  margin-left: 6px;
+  vertical-align: -2px;
+}
+
+.is-articles a:hover {
+  color: var(--cert-accent);
+  text-decoration-color: currentColor;
+}
+
+.is-articles a:focus-visible {
+  outline: 2px solid var(--cert-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.is-articles li span {
+  display: block;
+  margin-top: 4px;
+  color: var(--cert-muted);
+  font-size: 13px;
+}
+
+/* Os cinco registros em leque, como folhas sobre a mesa. */
 .recog-window-body.is-documents {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 4%;
-  padding: 7% 8% 0;
+  padding: 7% 6% 0;
 }
 
 .recog-doc {
-  width: 28%;
+  flex: 0 0 26%;
   aspect-ratio: 220 / 311;
   overflow: hidden;
   border-radius: 3px;
@@ -97,12 +162,24 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.recog-doc:nth-child(1) {
-  transform: rotate(-4deg) translateY(10px);
+.recog-doc + .recog-doc {
+  margin-left: -8%;
 }
 
-.recog-doc:nth-child(3) {
-  transform: rotate(4deg) translateY(10px);
+.recog-doc:nth-child(1) {
+  transform: rotate(-6deg) translateY(18px);
+}
+
+.recog-doc:nth-child(2) {
+  transform: rotate(-3deg) translateY(6px);
+}
+
+.recog-doc:nth-child(4) {
+  transform: rotate(3deg) translateY(6px);
+}
+
+.recog-doc:nth-child(5) {
+  transform: rotate(6deg) translateY(18px);
 }
 
 .recog-card:hover .recog-doc {
@@ -215,6 +292,11 @@
   .recog-card + .recog-card {
     padding: 28px 0 8px;
     border-left: 0;
+  }
+
+  .recog-card.is-wide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .recog-card + .recog-card {

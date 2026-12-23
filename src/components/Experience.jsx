@@ -62,7 +62,7 @@ const EXPERIENCES = [
         'Plataforma SIM 4.0: cerca de 40% menos tempo na geração de relatórios e 50% no carregamento das informações.',
         'Dashboards de OEE, FPY, produtividade e qualidade, com dados em tempo real.',
         'Integrações IoT no chão de fábrica.',
-        'Três softwares registrados no INPI a partir desses projetos.',
+        'Cinco softwares registrados no INPI e três artigos publicados na JETIA, em coautoria com a equipe.',
       ],
       en: [
         'Started as Frontend Software Engineer (Jan – Aug 2025) and moved to Full Stack (Aug 2025 – Sep 2026).',
@@ -70,7 +70,7 @@ const EXPERIENCES = [
         'SIM 4.0 platform: around 40% less reporting time and 50% less time to load information.',
         'OEE, FPY, productivity and quality dashboards with real-time data.',
         'IoT integrations on the shop floor.',
-        'Three software registrations at INPI from these projects.',
+        'Five software registrations at INPI and three articles published in JETIA, co-authored with the team.',
       ],
       es: [
         'Inicio como Frontend Software Engineer (Ene – Ago 2025) y evolución a Full Stack (Ago 2025 – Sep 2026).',
@@ -78,7 +78,7 @@ const EXPERIENCES = [
         'Plataforma SIM 4.0: cerca de 40% menos tiempo en la generación de informes y 50% en la carga de información.',
         'Dashboards de OEE, FPY, productividad y calidad, con datos en tiempo real.',
         'Integraciones IoT en planta.',
-        'Tres softwares registrados en el INPI a partir de estos proyectos.',
+        'Cinco softwares registrados en el INPI y tres artículos publicados en JETIA, en coautoría con el equipo.',
       ],
     },
     technologies: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'Node.js', 'Express', 'PHP', 'Python', 'Java', 'PostgreSQL', 'Redis', 'Docker'],

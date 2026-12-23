@@ -138,7 +138,7 @@ const knowledge = {
       { name: 'Espanhol', level: 'Intermediário (site trilíngue)' },
     ],
     blogNote:
-      'Artigos e publicações estão no LinkedIn. Posso indicar o perfil ou abrir a seção Blog.',
+      'Matheus é coautor de três artigos na revista JETIA (2026), listados em Certificados. Outras publicações estão no LinkedIn.',
   },
   en: {
     greeting:
@@ -240,7 +240,7 @@ const knowledge = {
       { name: 'English', level: 'Advanced (ICBEU)' },
       { name: 'Spanish', level: 'Intermediate (trilingual site)' },
     ],
-    blogNote: 'Posts and articles are on LinkedIn. I can share the profile or open the Blog section.',
+    blogNote: 'Matheus co-authored three articles in the JETIA journal (2026), listed under Certificates. Other posts are on LinkedIn.',
   },
   es: {
     greeting:
@@ -344,7 +344,7 @@ const knowledge = {
       { name: 'Inglés', level: 'Avanzado (ICBEU)' },
       { name: 'Español', level: 'Intermedio (sitio trilingüe)' },
     ],
-    blogNote: 'Artículos y publicaciones están en LinkedIn.',
+    blogNote: 'Matheus es coautor de tres artículos en la revista JETIA (2026), listados en Certificados. Otras publicaciones están en LinkedIn.',
   },
 }
 
